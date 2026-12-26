@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, stats } from "@/data/content";
 
@@ -48,15 +48,32 @@ export default function Portfolio() {
   const [skill, setSkill] = useState(0);
   const [artIndex, setArtIndex] = useState(0);
   const [scene, setScene] = useState(0);
+  const [showBrand, setShowBrand] = useState(false);
+  const heroTitle = useRef<HTMLHeadingElement>(null);
+  const navigation = useRef<HTMLElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const updateBrand = () => {
+      const title = heroTitle.current;
+      const nav = navigation.current;
+      if (title && nav) setShowBrand(title.getBoundingClientRect().bottom <= nav.getBoundingClientRect().bottom);
+    };
+    updateBrand();
+    window.addEventListener("scroll", updateBrand, { passive: true });
+    window.addEventListener("resize", updateBrand);
+    return () => {
+      window.removeEventListener("scroll", updateBrand);
+      window.removeEventListener("resize", updateBrand);
+    };
+  }, []);
   function moveArt(direction: number) {
     setArtIndex(i => (i + direction + artworks.length) % artworks.length);
   }
   const selected = offerings[service];
   return <main className={`site studio-theme palette-${scene}`}>
     <a className="skip" href="#main-content">Skip to content</a>
-    <nav aria-label="Main navigation">
-      <a className="brand" href="#home" onClick={() => setMenu(false)}>Bhrugu Varia<span>_</span></a>
+    <nav ref={navigation} aria-label="Main navigation">
+      <a className={`brand ${showBrand ? "brand-visible" : "brand-hidden"}`} href="#home" tabIndex={showBrand ? 0 : -1} aria-hidden={!showBrand} onClick={() => setMenu(false)}>Bhrugu Varia<span>_</span></a>
       <button className="menu-toggle" aria-expanded={menu} aria-controls="nav-links" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
@@ -66,7 +83,7 @@ export default function Portfolio() {
     <div id="main-content">
       <section id="home" className="hero section">
         <div className="hero-copy"><p className="kicker">PERSONAL PORTFOLIO / VOL. 01</p>
-          <h1>Bhrugu<br /><em>Varia.</em></h1>
+          <h1 ref={heroTitle}>Bhrugu<br /><em>Varia.</em></h1>
           <p className="intro">Computer Science student and developer exploring data, automation and visual design. Based in Regina, Canada.</p>
           <div className="actions"><a className="primary" href="#projects">View selected work <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
           <div className="edition-note"><span>REGINA, SK</span><span>AVAILABLE FOR CO-OP</span></div>
