@@ -189,6 +189,11 @@ export default function Portfolio() {
         </div>
       </section>
       <section id="gallery" className="section"><p className="kicker">06 / ILLUSTRATION ARCHIVE</p><h2>Graphic design <em>gallery.</em></h2>
+        <div className="artist-note">
+          <p className="kicker">A NOTE FROM THE ARTIST</p>
+          <p>I create illustrations under <strong>_theilluminator</strong> because I like turning the things that catch my attention into visual stories. Sport, culture and everyday life give me ideas; drawing lets me explore them through expression, color and composition.</p>
+          <p>I start with a subject and a rough sketch, then build the shapes, outlines and colors until the image has its own character. This archive brings together the pieces I’ve made along the way.</p>
+        </div>
         <div className="print-gallery">
           <div className="print-stage">
             <button className="print-enlarge" type="button" aria-label={`Enlarge ${artworks[artIndex].title}`} onClick={() => viewer.current?.showModal()}>

@@ -307,3 +307,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .studio-theme .brand-visible{opacity:1}
 .studio-theme .brand{transition:opacity .2s ease}
 @media(prefers-reduced-motion:reduce){.studio-theme .brand{transition:none}}
+
+.artist-note{max-width:72ch;margin:22px 0 30px;padding-left:18px;border-left:2px solid var(--accent)}
+.artist-note p:not(.kicker){color:var(--muted)}
+.artist-note .kicker{color:var(--accent);letter-spacing:.1em}
