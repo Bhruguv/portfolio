@@ -239,3 +239,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .studio-theme #services .services-layout{margin-top:24px}
 @media(max-width:850px){.studio-theme #projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.studio-theme #projects .project-grid{grid-template-columns:1fr}.catalogue-index{gap:4px 12px}}
+
+/* Technical plate on the cover */
+.studio-theme .computer-plate{display:block;width:100%;height:auto;color:var(--accent);background:var(--soft);border:1px solid var(--line)}
+.studio-theme .hero-artwork .artwork-bottom{border-top:0}
+.studio-theme #about .explorer{max-width:620px;margin:24px 0}
+@media(max-width:760px){.studio-theme .computer-plate{max-height:260px}}

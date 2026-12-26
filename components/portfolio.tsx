@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, skills, stats } from "@/data/content";
 
-const sections = ["Projects", "Gallery", "About", "Experience", "Services", "Contact"];
+const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
   { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful world built around LUM Mobile, combining a character, cityscape and floating island into one campaign scene." },
   { src: "/projects/football-portrait.webp", title: "Football portrait", category: "Portrait", description: "A split-color portrait exploring football identity through contrasting team colors." },
@@ -67,47 +67,49 @@ export default function Portfolio() {
       <section id="home" className="hero section">
         <div className="hero-copy"><p className="kicker">PERSONAL PORTFOLIO / VOL. 01</p>
           <h1>Bhrugu<br /><em>Varia.</em></h1>
-          <p className="intro">Computer Science student, builder and illustrator. Based in Regina, Canada.</p>
+          <p className="intro">Computer Science student and developer exploring data, automation and visual design. Based in Regina, Canada.</p>
           <div className="actions"><a className="primary" href="#projects">View selected work <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
           <div className="edition-note"><span>REGINA, SK</span><span>AVAILABLE FOR CO-OP</span></div>
           <div className="catalogue-index" aria-label="Portfolio contents">
-            <span>CONTENTS</span><a href="#projects">01 Projects</a><a href="#gallery">02 Gallery</a><a href="#about">03 Profile</a>
+            <span>EXPLORE</span><a href="#about">01 About</a><a href="#projects">02 Projects</a><a href="#experience">03 Experience</a>
           </div>
         </div>
         <div className="hero-studio">
         <div className="hero-artwork">
-          <div className="artwork-top"><span>FIG. 01 / THE ILLUMINATOR</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Ink 0{scene + 1} ↻</button></div>
-          <img src="/projects/lum-campaign.webp" alt="LUM Island campaign illustration"/>
-          <div className="artwork-bottom"><div><small>FEATURED ARTWORK</small><strong>LUM Island</strong></div><a href="#gallery" aria-label="Explore artwork gallery"><ArrowUpRight size={22}/></a></div>
+          <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Ink 0{scene + 1} ↻</button></div>
+          <svg className="computer-plate" viewBox="0 0 420 300" role="img" aria-label="Vintage desktop computer technical illustration">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" strokeWidth=".55" opacity=".32"/></pattern>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="currentColor" strokeWidth=".7" opacity=".65"/></pattern>
+            </defs>
+            <rect width="420" height="300" fill="url(#grid)"/>
+            <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="var(--surface)">
+              <path d="M99 211L264 190 329 216 164 244Z" fill="url(#hatch)"/>
+              <path d="M113 180L267 159 301 176 148 200Z"/>
+              <path d="M113 180V208L148 224V200Z" fill="url(#hatch)"/>
+              <path d="M148 200L301 176V202L148 224Z"/>
+              <path d="M126 67L247 48 284 69 161 91Z"/>
+              <path d="M126 67L161 91V178L126 160Z" fill="url(#hatch)"/>
+              <path d="M161 91L284 69V154L161 178Z"/>
+              <path d="M173 99L269 82V137L173 156Z" fill="url(#hatch)"/>
+              <path d="M180 104L263 89V130L180 147Z" fill="var(--soft)"/>
+              <path d="M133 82L152 95M133 89L152 102M133 96L152 109M133 103L152 116M133 110L152 123"/>
+              <path d="M231 155L269 148M231 159L269 152"/>
+              <path d="M171 211L215 204M171 216L215 209"/>
+              <circle cx="281" cy="190" r="3"/>
+              <path d="M121 236L261 215 306 236 164 263Z"/>
+              <path d="M121 236V243L164 271V263L306 243V236L164 263Z" fill="url(#hatch)"/>
+              {Array.from({length:4},(_,r) => <path key={r} d={`M${135+r*8} ${237+r*5} l${121-r*2} -19`} fill="none" strokeWidth="1.5"/>)}
+              {Array.from({length:12},(_,c) => <path key={c} d={`M${137+c*10} ${236-c*1.5} l23 13`} fill="none" strokeWidth="1.2"/>)}
+            </g>
+            <g stroke="currentColor" fill="none" strokeWidth="1"><path d="M190 115l9 5-9 7m15-5 22-4"/><path d="M77 62h35m-17-17v35M317 162h35m-17-17v35" strokeDasharray="3 3"/><path d="M70 193h31l20-25M290 57l22-19h39"/></g>
+            <g fill="currentColor" fontFamily="monospace" fontSize="9"><text x="42" y="188">BASE</text><text x="311" y="32">CRT UNIT</text><text x="18" y="284">PLATE 001</text></g>
+          </svg>
+          <div className="artwork-bottom"><div><small>STUDIO SKETCH</small><strong>Desktop, no. 01</strong></div></div>
         </div>
         </div>
       </section>
-      <section id="projects" className="section"><p className="kicker">01 / SELECTED PROJECTS</p><h2>Selected <em>work.</em></h2>
-        <div className="project-grid">{projects.map((p, i) => <article className={`box project ${p.style}`} key={p.title}>
-          {i === 0 ? <img className="project-image" src="/projects/debtburster.png" alt="Debt Burster application preview"/> : <div className="project-art" aria-hidden="true"><span>{p.num}</span> / {p.type}</div>}
-          <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
-            <details><summary>Read case study</summary><dl><dt>Problem</dt><dd>{cases[i].problem}</dd><dt>Contribution</dt><dd>{cases[i].contribution}</dd><dt>Tools</dt><dd>{p.tags.join(", ")}</dd><dt>Result</dt><dd>{cases[i].result}</dd></dl></details>
-            <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
-          </div></article>)}</div>
-      </section>
-      <section id="gallery" className="section"><p className="kicker">02 / ILLUSTRATION ARCHIVE</p><h2>Graphic design <em>gallery.</em></h2>
-        <p>Select an illustration to view it at full size.</p>
-        <div className="project-grid gallery-images">
-          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
-            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
-          </button>)}
-        </div>
-        <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
-          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
-        }}>
-          <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
-          <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
-          <p className="art-description">{artworks[artIndex].description}</p>
-          <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
-        </dialog>
-        <p className="gallery-follow"><a href={site.illustrator}>More from _theilluminator <ArrowUpRight size={16}/></a></p>
-      </section>
-      <section id="about" className="section"><p className="kicker">03 / PROFILE</p><h2>About <em>me.</em></h2>
+      <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
         <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
         <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
         <div className="terminal explorer">
@@ -130,15 +132,23 @@ export default function Portfolio() {
         </div>
         <div className="stats">{stats.map(s => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
       </section>
-      <section id="experience" className="section"><p className="kicker">04 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
+      <section id="projects" className="section"><p className="kicker">02 / SELECTED PROJECTS</p><h2>Selected <em>work.</em></h2>
+        <div className="project-grid">{projects.map((p, i) => <article className={`box project ${p.style}`} key={p.title}>
+          {i === 0 ? <img className="project-image" src="/projects/debtburster.png" alt="Debt Burster application preview"/> : <div className="project-art" aria-hidden="true"><span>{p.num}</span> / {p.type}</div>}
+          <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+            <details><summary>Read case study</summary><dl><dt>Problem</dt><dd>{cases[i].problem}</dd><dt>Contribution</dt><dd>{cases[i].contribution}</dd><dt>Tools</dt><dd>{p.tags.join(", ")}</dd><dt>Result</dt><dd>{cases[i].result}</dd></dl></details>
+            <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
+          </div></article>)}</div>
+      </section>
+      <section id="experience" className="section"><p className="kicker">03 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
         <div className="stack">{experience.map(x => <article className="box" key={x.company}><p className="kicker">{x.period} · {x.place}</p><h3>{x.role}</h3><p>{x.company}</p><ul>{x.points.map(p => <li key={p}>{p}</li>)}</ul></article>)}</div>
         <article className="box"><h3>Marketing Head — Diwali Gala</h3><p>Led budget tracking, vendor coordination and sponsorship procurement for a 200+ attendee event.</p></article>
       </section>
-      <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
+      <section id="skills" className="section"><p className="kicker">04 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
         <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
       </section>
       <section id="services" className="section">
-        <p className="kicker">06 / SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
+        <p className="kicker">05 / SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
         <p>Explore an offering to see what we could build together.</p>
         <div className="services-layout">
           <div className="service-options" aria-label="Choose a service">
@@ -151,6 +161,23 @@ export default function Portfolio() {
             <a className="service-inquiry" href={`mailto:${site.email}?subject=${encodeURIComponent("Project inquiry: " + selected.title)}`}>Discuss this service <ArrowUpRight size={17}/></a>
           </article>
         </div>
+      </section>
+      <section id="gallery" className="section"><p className="kicker">06 / ILLUSTRATION ARCHIVE</p><h2>Graphic design <em>gallery.</em></h2>
+        <p>Select an illustration to view it at full size.</p>
+        <div className="project-grid gallery-images">
+          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
+            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
+          </button>)}
+        </div>
+        <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
+        }}>
+          <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
+          <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
+          <p className="art-description">{artworks[artIndex].description}</p>
+          <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
+        </dialog>
+        <p className="gallery-follow"><a href={site.illustrator}>More from _theilluminator <ArrowUpRight size={16}/></a></p>
       </section>
       <section id="contact" className="section"><p className="kicker">07 / CONTACT</p><h2>Let’s <em>connect.</em></h2><p>Open to co-op placements, internships and interesting projects.</p>
         <div className="actions"><a className="primary" href={`mailto:${site.email}`}>Email me</a><a href={site.linkedin}>LinkedIn <ArrowUpRight size={16}/></a></div>
