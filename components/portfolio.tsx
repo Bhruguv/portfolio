@@ -1,28 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, skills, stats } from "@/data/content";
 
-const sections = ["About", "Experience", "Projects", "Gallery", "Contact"];
+const sections = ["About", "Experience", "Projects", "Services", "Gallery", "Contact"];
+const artworks = [
+  { src: "/projects/illustration-01.png", title: "Illustration study 01" },
+  { src: "/projects/illustration-02.png", title: "Illustration study 02" },
+  { src: "/projects/illustration-03.png", title: "Illustration study 03" },
+  { src: "/projects/illustration-04.png", title: "Illustration study 04" }
+];
+const offerings = [
+  { title: "Web interfaces", category: "Build", description: "Responsive websites and useful interfaces for your ideas or business.", deliverables: ["Responsive page layouts", "Interactive UI components", "Source code and handoff"], process: ["Discuss goals and audience", "Design the page structure", "Build and refine the interface"] },
+  { title: "Data dashboards", category: "Analyze", description: "Turn scattered data into clear reports and visual views for decisions.", deliverables: ["Data preparation", "Interactive charts and reports", "Dashboard handoff"], process: ["Review your data and questions", "Define key metrics", "Build and refine the dashboard"] },
+  { title: "Workflow automation", category: "Automate", description: "Reduce repetitive work with connected workflows and practical integrations.", deliverables: ["Workflow mapping", "n8n automation", "Setup and usage notes"], process: ["Map the manual process", "Connect the workflow steps", "Review results and hand off"] },
+  { title: "Graphic design", category: "Create", description: "Create expressive illustrations and campaign visuals with a consistent identity.", deliverables: ["Campaign concepts", "Illustration and social graphics", "Digital asset exports"], process: ["Discuss the creative brief", "Explore visual directions", "Refine and deliver assets"] }
+];
 const cases = [
   { problem: "Debt information can be scattered across multiple sources.", contribution: "Built a dashboard to organize debts and generate repayment plans.", result: "A unified view of debt and actionable repayment suggestions." },
   { problem: "Flight status information needs a clear search interface.", contribution: "Contributed to search views, data retrieval and accessible UI in a course team.", result: "A working flight search experience." },
   { problem: "Manual prospecting took substantial time.", contribution: "Designed an n8n email outreach pipeline around client requirements.", result: "Approximately 70% less manual prospecting time." },
   { problem: "Create a cohesive visual identity for a campaign.", contribution: "Developed illustration led art direction and social visuals.", result: "A consistent visual system for digital storytelling." }
 ];
-const commands: Record<string, string> = {
-  whoami: "Bhrugu Varia · Computer Science student at the University of Regina",
-  skills: skills.map(s => s.title + ": " + s.items.join(", ")).join("\n"),
-  projects: projects.map(p => p.title).join(" · "),
-  help: "Available commands: whoami, skills, projects, help, clear"
-};
+const views = ["identity", "builds", "toolkit", "studio"] as const;
+type View = typeof views[number];
+const viewForCommand: Record<string, View> = { whoami: "identity", skills: "toolkit", projects: "builds", design: "studio" };
 
 export default function Portfolio() {
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [input, setInput] = useState("");
-  const [history, setHistory] = useState(["$ whoami", commands.whoami]);
+  const [view, setView] = useState<View>("identity");
+  const [lastCommand, setLastCommand] = useState("whoami");
+  const [notice, setNotice] = useState("");
+  const [service, setService] = useState(0);
+  const [artIndex, setArtIndex] = useState(0);
+  const viewer = useRef<HTMLDialogElement>(null);
+  function moveArt(direction: number) {
+    setArtIndex(i => (i + direction + artworks.length) % artworks.length);
+  }
+  const selected = offerings[service];
+  function runCommand(raw: string) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    setLastCommand(cmd);
+    if (viewForCommand[cmd]) { setView(viewForCommand[cmd]); setNotice(""); }
+    else if (cmd === "help") setNotice("Try whoami, skills, projects or design.");
+    else if (cmd === "clear") { setView("identity"); setNotice(""); setLastCommand("whoami"); }
+    else setNotice("Command not found. Type help to explore.");
+    setInput("");
+  }
   return <main className="site">
     <a className="skip" href="#main-content">Skip to content</a>
     <nav aria-label="Main navigation">
@@ -40,11 +68,21 @@ export default function Portfolio() {
           <p className="intro">I’m Bhrugu, a Computer Science student building dashboards, automation systems and useful interfaces.</p>
           <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
         </div>
-        <div className="terminal">
-          <div className="terminal-title">● ● ● <span>~/bhrugu/portfolio</span></div>
-          <div className="terminal-output" aria-live="polite">{history.map((line, i) => <div key={i}>{line}</div>)}</div>
-          <form onSubmit={e => { e.preventDefault(); const cmd = input.trim().toLowerCase(); if (!cmd) return; setHistory(old => cmd === "clear" ? [] : [...old, "$ " + cmd, commands[cmd] ?? "Unknown command. Type help."]); setInput(""); }}>
-            <label htmlFor="command">$</label><input id="command" value={input} onChange={e => setInput(e.target.value)} placeholder="Try skills or projects" autoComplete="off" spellCheck={false}/>
+        <div className="terminal explorer">
+          <div className="terminal-title"><span className="window-dots" aria-hidden="true"><i/><i/><i/></span><span>~/bhrugu/portfolio</span><small>PROFILE LAB</small></div>
+          <div className="explorer-tabs" aria-label="Explore profile views">
+            {views.map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => runCommand(({identity:"whoami",builds:"projects",toolkit:"skills",studio:"design"})[v])}>{v}</button>)}
+          </div>
+          <div className="explorer-screen" aria-live="polite">
+            <div className="command-line">$ {lastCommand}<span aria-hidden="true"> ▌</span></div>
+            {view === "identity" && <><div className="screen-label">PROFILE / 01</div><strong className="screen-name">Bhrugu Varia</strong><p>Computer Science student · University of Regina</p><div className="screen-chips"><span>Data</span><span>Automation</span><span>Design</span></div></>}
+            {view === "builds" && <><div className="screen-label">PROJECT INDEX / 04</div><strong className="screen-name">Selected builds</strong><div className="screen-list">{projects.map(p => <a key={p.num} href="#projects"><span>{p.num}</span> {p.title} ↗</a>)}</div></>}
+            {view === "toolkit" && <><div className="screen-label">TOOLKIT / 04</div><strong className="screen-name">What I work with</strong><div className="screen-chips">{skills.map(s => <span key={s.title}>{s.title}</span>)}</div><a href="#skills">Explore all skills ↗</a></>}
+            {view === "studio" && <><div className="screen-label">CREATIVE STUDIO</div><strong className="screen-name">_theilluminator</strong><p>Illustration, visual identity and campaign storytelling.</p><a href="#gallery">Visit the gallery ↗</a></>}
+            {notice && <p>{notice}</p>}
+          </div>
+          <form onSubmit={e => { e.preventDefault(); runCommand(input); }}>
+            <label htmlFor="command">$</label><input id="command" value={input} onChange={e => setInput(e.target.value)} placeholder="Try help or design" autoComplete="off" spellCheck={false}/>
             <button type="submit">Run</button>
           </form>
         </div>
@@ -66,11 +104,35 @@ export default function Portfolio() {
             <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
           </div></article>)}</div>
       </section>
-      <section id="gallery" className="section"><p className="kicker">04 / DESIGN</p><h2>Graphic design <em>gallery.</em></h2>
-        <div className="project-grid gallery-images">
-          <figure><img src="/projects/illustration-01.png" alt="Illustration study one"/><figcaption>Illustration study 01</figcaption></figure>
-          <figure><img src="/projects/illustration-02.png" alt="Illustration study two"/><figcaption>Illustration study 02</figcaption></figure>
+      <section id="services" className="section">
+        <p className="kicker">SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
+        <p>Explore an offering to see what we could build together.</p>
+        <div className="services-layout">
+          <div className="service-options" aria-label="Choose a service">
+            {offerings.map((s, i) => <button key={s.title} type="button" aria-pressed={service === i} onClick={() => setService(i)}><small>0{i + 1} / {s.category}</small><strong>{s.title}</strong></button>)}
+          </div>
+          <article className="box service-detail" aria-live="polite">
+            <p className="kicker">OFFERING / 0{service + 1}</p><h3>{selected.title}</h3><p>{selected.description}</p>
+            <h4>What you get</h4><ul>{selected.deliverables.map(d => <li key={d}>{d}</li>)}</ul>
+            <h4>How we work</h4><ol>{selected.process.map(p => <li key={p}>{p}</li>)}</ol>
+            <a className="service-inquiry" href={`mailto:${site.email}?subject=${encodeURIComponent("Project inquiry: " + selected.title)}`}>Discuss this service <ArrowUpRight size={17}/></a>
+          </article>
         </div>
+      </section>
+      <section id="gallery" className="section"><p className="kicker">04 / DESIGN</p><h2>Graphic design <em>gallery.</em></h2>
+        <p>Select an illustration to view it at full size.</p>
+        <div className="project-grid gallery-images">
+          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
+            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span>
+          </button>)}
+        </div>
+        <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
+        }}>
+          <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
+          <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
+          <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
+        </dialog>
         <article className="box project lum"><div className="project-art" aria-hidden="true"><span>LUM</span> / Visual identity</div><div className="project-body"><h3>The LUM Campaign</h3><p>Illustration, campaign art direction and digital storytelling from _theilluminator.</p><a href={site.illustrator}>View work on Instagram <ArrowUpRight size={16}/></a></div></article>
       </section>
       <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
