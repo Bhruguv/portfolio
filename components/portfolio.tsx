@@ -24,17 +24,17 @@ const cases = [
   { problem: "Flight status information needs a clear search interface.", contribution: "Contributed to search views, data retrieval and accessible UI in a course team.", result: "A working flight search experience." },
   { problem: "Manual prospecting took substantial time.", contribution: "Designed an n8n email outreach pipeline around client requirements.", result: "Approximately 70% less manual prospecting time." },
 ];
-const views = ["identity", "builds", "toolkit", "studio"] as const;
-type View = typeof views[number];
-const viewForCommand: Record<string, View> = { whoami: "identity", skills: "toolkit", projects: "builds", design: "studio" };
+const profileFiles = [
+  { name: "Overview", file: "profile.txt", title: "Bhrugu Varia", text: "Computer Science student at the University of Regina, interested in building practical tools that connect data, software and people.", tags: ["University of Regina", "Regina, SK"], link: "#experience", action: "View experience" },
+  { name: "Toolkit", file: "toolkit.txt", title: "Tools I work with", text: "I use programming, analytics and automation tools to turn messy information into useful workflows.", tags: ["Python", "SQL", "Power BI", "n8n"], link: "#skills", action: "View all skills" },
+  { name: "Projects", file: "projects.txt", title: "What I build", text: "From a personal finance dashboard to a flight search interface, I enjoy making technical ideas usable.", tags: ["Debt Burster", "ManifestAir", "Automation"], link: "#projects", action: "Explore projects" },
+  { name: "Studio", file: "studio.txt", title: "_theilluminator", text: "My creative practice explores illustration, campaign visuals and graphic storytelling.", tags: ["Illustration", "Campaigns", "Visual design"], link: "#gallery", action: "Open gallery" }
+];
 
 export default function Portfolio() {
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [input, setInput] = useState("");
-  const [view, setView] = useState<View>("identity");
-  const [lastCommand, setLastCommand] = useState("whoami");
-  const [notice, setNotice] = useState("");
+  const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
   const [artIndex, setArtIndex] = useState(0);
   const [scene, setScene] = useState(0);
@@ -43,16 +43,6 @@ export default function Portfolio() {
     setArtIndex(i => (i + direction + artworks.length) % artworks.length);
   }
   const selected = offerings[service];
-  function runCommand(raw: string) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    setLastCommand(cmd);
-    if (viewForCommand[cmd]) { setView(viewForCommand[cmd]); setNotice(""); }
-    else if (cmd === "help") setNotice("Try whoami, skills, projects or design.");
-    else if (cmd === "clear") { setView("identity"); setNotice(""); setLastCommand("whoami"); }
-    else setNotice("Command not found. Type help to explore.");
-    setInput("");
-  }
   return <main className={`site studio-theme palette-${scene}`}>
     <a className="skip" href="#main-content">Skip to content</a>
     <nav aria-label="Main navigation">
@@ -112,23 +102,20 @@ export default function Portfolio() {
       <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
         <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
         <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
-        <div className="terminal explorer">
-          <div className="terminal-title"><span className="window-dots" aria-hidden="true"><i/><i/><i/></span><span>~/bhrugu/portfolio</span><small>PROFILE LAB</small></div>
-          <div className="explorer-tabs" aria-label="Explore profile views">
-            {views.map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => runCommand(({identity:"whoami",builds:"projects",toolkit:"skills",studio:"design"})[v])}>{v}</button>)}
+        <div className="profile-dossier">
+          <div className="dossier-heading"><span>PERSONAL FILE / BV</span><span>ARCHIVE 001</span></div>
+          <div className="dossier-body">
+            <div className="dossier-tabs" aria-label="Choose a profile file">
+              {profileFiles.map((file, i) => <button key={file.file} type="button" aria-pressed={profileFile === i} onClick={() => setProfileFile(i)}><span>0{i + 1}</span> {file.name}</button>)}
+            </div>
+            <article className="dossier-page" aria-live="polite">
+              <p className="file-name">FILE / {profileFiles[profileFile].file}</p>
+              <h3>{profileFiles[profileFile].title}</h3>
+              <p>{profileFiles[profileFile].text}</p>
+              <div className="file-tags">{profileFiles[profileFile].tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+              <a href={profileFiles[profileFile].link}>{profileFiles[profileFile].action} <ArrowUpRight size={16}/></a>
+            </article>
           </div>
-          <div className="explorer-screen" aria-live="polite">
-            <div className="command-line">$ {lastCommand}<span aria-hidden="true"> ▌</span></div>
-            {view === "identity" && <><div className="screen-label">PROFILE / 01</div><strong className="screen-name">Bhrugu Varia</strong><p>Computer Science student · University of Regina</p><div className="screen-chips"><span>Data</span><span>Automation</span><span>Design</span></div></>}
-            {view === "builds" && <><div className="screen-label">PROJECT INDEX / 04</div><strong className="screen-name">Selected builds</strong><div className="screen-list">{projects.map(p => <a key={p.num} href="#projects"><span>{p.num}</span> {p.title} ↗</a>)}</div></>}
-            {view === "toolkit" && <><div className="screen-label">TOOLKIT / 04</div><strong className="screen-name">What I work with</strong><div className="screen-chips">{skills.map(s => <span key={s.title}>{s.title}</span>)}</div><a href="#skills">Explore all skills ↗</a></>}
-            {view === "studio" && <><div className="screen-label">CREATIVE STUDIO</div><strong className="screen-name">_theilluminator</strong><p>Illustration, visual identity and campaign storytelling.</p><a href="#gallery">Visit the gallery ↗</a></>}
-            {notice && <p>{notice}</p>}
-          </div>
-          <form onSubmit={e => { e.preventDefault(); runCommand(input); }}>
-            <label htmlFor="command">$</label><input id="command" value={input} onChange={e => setInput(e.target.value)} placeholder="Try help or design" autoComplete="off" spellCheck={false}/>
-            <button type="submit">Run</button>
-          </form>
         </div>
         <div className="stats">{stats.map(s => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
       </section>

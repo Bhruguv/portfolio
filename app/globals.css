@@ -245,3 +245,20 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .studio-theme .hero-artwork .artwork-bottom{border-top:0}
 .studio-theme #about .explorer{max-width:620px;margin:24px 0}
 @media(max-width:760px){.studio-theme .computer-plate{max-height:260px}}
+
+/* Personal archive */
+.profile-dossier{margin:26px 0;border:1px solid var(--line);background:var(--surface);max-width:760px}
+.dossier-heading{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:3px double var(--line);font:600 .68rem var(--mono);letter-spacing:.1em;color:var(--accent)}
+.dossier-body{display:grid;grid-template-columns:155px minmax(0,1fr)}
+.dossier-tabs{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:10px;gap:4px}
+.dossier-tabs button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:10px 8px;min-height:44px;font-size:.9rem}
+.dossier-tabs button span{font:600 .7rem var(--mono);margin-right:4px}
+.dossier-tabs button[aria-pressed=true]{border-color:var(--line);background:var(--soft);color:var(--accent)}
+.dossier-page{padding:clamp(16px,3vw,28px)}
+.dossier-page .file-name{font:600 .7rem var(--mono);color:var(--accent);letter-spacing:.08em}
+.dossier-page h3{font-size:1.85rem;margin:8px 0}
+.dossier-page>p:not(.file-name){color:var(--muted)}
+.file-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.file-tags span{border:1px solid var(--line);padding:3px 8px;font:500 .75rem var(--mono)}
+.dossier-page a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:.9rem}
+@media(max-width:600px){.dossier-body{grid-template-columns:1fr}.dossier-tabs{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.dossier-tabs button{padding:6px 8px}.dossier-heading{font-size:.6rem}}
