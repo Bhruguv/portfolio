@@ -227,3 +227,15 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .studio-theme .hero-artwork img{aspect-ratio:1.45}
  .edition-note{margin-top:20px}
 }
+
+/* Catalogue contents */
+.catalogue-index{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:20px;color:var(--muted);font:600 .73rem var(--mono)}
+.catalogue-index>span{letter-spacing:.12em;color:var(--accent)}
+.catalogue-index a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);padding:8px 0}
+.studio-theme #projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-theme #projects .project-image,.studio-theme #projects .project-art{height:160px;object-fit:cover}
+.studio-theme #projects .project-body{padding:16px}
+.studio-theme #projects h3{font-size:1.6rem}
+.studio-theme #services .services-layout{margin-top:24px}
+@media(max-width:850px){.studio-theme #projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.studio-theme #projects .project-grid{grid-template-columns:1fr}.catalogue-index{gap:4px 12px}}

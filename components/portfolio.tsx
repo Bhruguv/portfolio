@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, skills, stats } from "@/data/content";
 
-const sections = ["About", "Experience", "Projects", "Services", "Gallery", "Contact"];
+const sections = ["Projects", "Gallery", "About", "Experience", "Services", "Contact"];
 const artworks = [
   { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful world built around LUM Mobile, combining a character, cityscape and floating island into one campaign scene." },
   { src: "/projects/football-portrait.webp", title: "Football portrait", category: "Portrait", description: "A split-color portrait exploring football identity through contrasting team colors." },
@@ -68,8 +68,11 @@ export default function Portfolio() {
         <div className="hero-copy"><p className="kicker">PERSONAL PORTFOLIO / VOL. 01</p>
           <h1>Bhrugu<br /><em>Varia.</em></h1>
           <p className="intro">Computer Science student, builder and illustrator. Based in Regina, Canada.</p>
-          <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
+          <div className="actions"><a className="primary" href="#projects">View selected work <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
           <div className="edition-note"><span>REGINA, SK</span><span>AVAILABLE FOR CO-OP</span></div>
+          <div className="catalogue-index" aria-label="Portfolio contents">
+            <span>CONTENTS</span><a href="#projects">01 Projects</a><a href="#gallery">02 Gallery</a><a href="#about">03 Profile</a>
+          </div>
         </div>
         <div className="hero-studio">
         <div className="hero-artwork">
@@ -79,7 +82,32 @@ export default function Portfolio() {
         </div>
         </div>
       </section>
-      <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
+      <section id="projects" className="section"><p className="kicker">01 / SELECTED PROJECTS</p><h2>Selected <em>work.</em></h2>
+        <div className="project-grid">{projects.map((p, i) => <article className={`box project ${p.style}`} key={p.title}>
+          {i === 0 ? <img className="project-image" src="/projects/debtburster.png" alt="Debt Burster application preview"/> : <div className="project-art" aria-hidden="true"><span>{p.num}</span> / {p.type}</div>}
+          <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+            <details><summary>Read case study</summary><dl><dt>Problem</dt><dd>{cases[i].problem}</dd><dt>Contribution</dt><dd>{cases[i].contribution}</dd><dt>Tools</dt><dd>{p.tags.join(", ")}</dd><dt>Result</dt><dd>{cases[i].result}</dd></dl></details>
+            <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
+          </div></article>)}</div>
+      </section>
+      <section id="gallery" className="section"><p className="kicker">02 / ILLUSTRATION ARCHIVE</p><h2>Graphic design <em>gallery.</em></h2>
+        <p>Select an illustration to view it at full size.</p>
+        <div className="project-grid gallery-images">
+          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
+            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
+          </button>)}
+        </div>
+        <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
+        }}>
+          <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
+          <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
+          <p className="art-description">{artworks[artIndex].description}</p>
+          <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
+        </dialog>
+        <p className="gallery-follow"><a href={site.illustrator}>More from _theilluminator <ArrowUpRight size={16}/></a></p>
+      </section>
+      <section id="about" className="section"><p className="kicker">03 / PROFILE</p><h2>About <em>me.</em></h2>
         <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
         <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
         <div className="terminal explorer">
@@ -102,20 +130,15 @@ export default function Portfolio() {
         </div>
         <div className="stats">{stats.map(s => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
       </section>
-      <section id="experience" className="section"><p className="kicker">02 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
+      <section id="experience" className="section"><p className="kicker">04 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
         <div className="stack">{experience.map(x => <article className="box" key={x.company}><p className="kicker">{x.period} · {x.place}</p><h3>{x.role}</h3><p>{x.company}</p><ul>{x.points.map(p => <li key={p}>{p}</li>)}</ul></article>)}</div>
         <article className="box"><h3>Marketing Head — Diwali Gala</h3><p>Led budget tracking, vendor coordination and sponsorship procurement for a 200+ attendee event.</p></article>
       </section>
-      <section id="projects" className="section"><p className="kicker">03 / PROJECTS</p><h2>Selected <em>work.</em></h2>
-        <div className="project-grid">{projects.map((p, i) => <article className={`box project ${p.style}`} key={p.title}>
-          {i === 0 ? <img className="project-image" src="/projects/debtburster.png" alt="Debt Burster application preview"/> : <div className="project-art" aria-hidden="true"><span>{p.num}</span> / {p.type}</div>}
-          <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
-            <details><summary>Read case study</summary><dl><dt>Problem</dt><dd>{cases[i].problem}</dd><dt>Contribution</dt><dd>{cases[i].contribution}</dd><dt>Tools</dt><dd>{p.tags.join(", ")}</dd><dt>Result</dt><dd>{cases[i].result}</dd></dl></details>
-            <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
-          </div></article>)}</div>
+      <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
+        <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
       </section>
       <section id="services" className="section">
-        <p className="kicker">SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
+        <p className="kicker">06 / SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
         <p>Explore an offering to see what we could build together.</p>
         <div className="services-layout">
           <div className="service-options" aria-label="Choose a service">
@@ -129,27 +152,7 @@ export default function Portfolio() {
           </article>
         </div>
       </section>
-      <section id="gallery" className="section"><p className="kicker">04 / DESIGN</p><h2>Graphic design <em>gallery.</em></h2>
-        <p>Select an illustration to view it at full size.</p>
-        <div className="project-grid gallery-images">
-          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
-            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
-          </button>)}
-        </div>
-        <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
-          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
-        }}>
-          <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
-          <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
-          <p className="art-description">{artworks[artIndex].description}</p>
-          <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
-        </dialog>
-        <p className="gallery-follow"><a href={site.illustrator}>More from _theilluminator <ArrowUpRight size={16}/></a></p>
-      </section>
-      <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
-        <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
-      </section>
-      <section id="contact" className="section"><p className="kicker">06 / CONTACT</p><h2>Let’s <em>connect.</em></h2><p>Open to co-op placements, internships and interesting projects.</p>
+      <section id="contact" className="section"><p className="kicker">07 / CONTACT</p><h2>Let’s <em>connect.</em></h2><p>Open to co-op placements, internships and interesting projects.</p>
         <div className="actions"><a className="primary" href={`mailto:${site.email}`}>Email me</a><a href={site.linkedin}>LinkedIn <ArrowUpRight size={16}/></a></div>
       </section>
     </div>
