@@ -116,3 +116,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .studio-theme .gallery-images .art-tile:first-child span:before{content:"✳";color:var(--accent);margin-right:8px}
 .studio-theme .actions a,.studio-theme .scene-caption button{border-radius:20px}
 @media(prefers-reduced-motion:reduce){.studio-theme *{transition:none!important}}
+
+/* Bookish display typography for the illustrated studio. */
+.studio-theme{--display-font:Georgia,"Times New Roman",serif;--body-font:system-ui,-apple-system,sans-serif;font-family:var(--body-font)}
+.studio-theme h1,.studio-theme h2,.studio-theme h3{font-family:var(--display-font);font-weight:700;letter-spacing:-.045em}
+.studio-theme h1 em,.studio-theme h2 em{font-style:italic;font-weight:400}
+.studio-theme .brand{font-family:var(--display-font);font-weight:700;letter-spacing:-.05em}
+.studio-theme .kicker,.studio-theme .terminal,.studio-theme .scene-caption{font-family:var(--mono)}
+.studio-theme .screen-name{font-family:var(--display-font)}
