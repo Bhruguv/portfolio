@@ -280,3 +280,14 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .print-strip button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .print-strip button[aria-pressed=true] img,.print-strip button:hover img{opacity:1}
 @media(max-width:650px){.print-stage{grid-template-columns:1fr;gap:18px}.print-caption h3{margin:4px 0}.print-controls{margin-top:10px}.print-enlarge img{height:clamp(210px,65vw,360px)}}
+
+/* Unframed artwork */
+.print-gallery{border:0;padding:12px 0}
+.print-enlarge{border:0;box-shadow:none;background:transparent;padding:0}
+.print-enlarge img{background:transparent;height:clamp(300px,42vw,540px);filter:drop-shadow(4px 10px 8px #30291d25)}
+.print-enlarge>span{position:static;display:inline-flex;margin-top:10px;background:transparent;border:0;color:var(--accent);text-decoration:underline}
+.print-caption{border-left:1px solid var(--line);padding-left:24px}
+.print-strip button,.print-strip button[aria-pressed=true]{background:transparent}
+.print-strip button img{background:transparent}
+.art-viewer img{background:transparent}
+@media(max-width:650px){.print-enlarge img{height:clamp(260px,80vw,420px)}.print-caption{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}}

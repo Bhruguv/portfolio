@@ -6,7 +6,7 @@ import { experience, projects, site, skills, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
-  { src: "/projects/football-portrait.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." }
+  { src: "/projects/football-cutout.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." }
 ];
 const offerings = [
   { title: "Web interfaces", category: "Build", description: "Responsive websites and useful interfaces for your ideas or business.", deliverables: ["Responsive page layouts", "Interactive UI components", "Source code and handoff"], process: ["Discuss goals and audience", "Design the page structure", "Build and refine the interface"] },
@@ -156,18 +156,18 @@ export default function Portfolio() {
               <h3>{artworks[artIndex].title}</h3>
               <p className="print-category">{artworks[artIndex].category}</p>
               <p>{artworks[artIndex].description}</p>
-              <div className="print-controls">
+              {artworks.length > 1 && <div className="print-controls">
                 <button type="button" onClick={() => moveArt(-1)} aria-label="Previous artwork">←</button>
                 <span>{String(artIndex + 1).padStart(2, "0")} / {String(artworks.length).padStart(2, "0")}</span>
                 <button type="button" onClick={() => moveArt(1)} aria-label="Next artwork">→</button>
-              </div>
+              </div>}
             </div>
           </div>
-          <div className="print-strip" aria-label="Choose an illustration">
+          {artworks.length > 1 && <div className="print-strip" aria-label="Choose an illustration">
             {artworks.map((art, i) => <button type="button" key={art.src} aria-pressed={artIndex === i} aria-label={`Show ${art.title}`} onClick={() => setArtIndex(i)}>
               <img src={art.src} alt="" loading="lazy"/><span>0{i + 1}</span>
             </button>)}
-          </div>
+          </div>}
         </div>
         <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
