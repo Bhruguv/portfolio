@@ -73,6 +73,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .project-grid{grid-template-columns:1fr}.stats{gap:8px}.stats>div,.box{padding:14px}.project{padding:0}.project-body{padding:16px}.terminal{font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand{font-size:1.25rem;white-space:nowrap}
+@media(max-width:760px){.brand{font-size:1rem}}
 .services-layout{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.4fr);gap:18px;margin-top:24px}
 .service-options{display:grid;align-content:start;gap:8px}
 .service-options button{display:grid;text-align:left;gap:3px;padding:14px 16px;min-height:60px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
@@ -81,3 +83,36 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .service-detail h4{margin:18px 0 6px}.service-detail ol,.service-detail ul{padding-left:22px;margin:0 0 14px}.service-detail ol li{margin:5px 0;color:var(--muted)}
 .service-inquiry{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
 @media(max-width:760px){.services-layout{grid-template-columns:1fr}.service-options{grid-template-columns:1fr 1fr}.service-options button{padding:10px;overflow-wrap:anywhere}}
+.hero-studio{display:grid;gap:16px;min-width:0}
+.studio-scene{--scene-floor:#dce8ce;--scene-screen:#d1e9b7;--scene-pop:#94c85d;position:relative;background:var(--scene-floor);border:1px solid var(--line);border-radius:18px;color:#526057;overflow:hidden}
+.scene-1{--scene-floor:#e8d8ed;--scene-screen:#ead1f5;--scene-pop:#bc81d1}
+.scene-2{--scene-floor:#f4dfc4;--scene-screen:#ffe6bd;--scene-pop:#ee936d}
+.studio-scene svg{display:block;width:100%;max-height:300px}
+.scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 10px;font:600 .7rem var(--mono)}
+.scene-caption button{min-height:40px;border:1px solid #879782;border-radius:8px;padding:6px 10px;background:#ffffff80;color:#25332c;font:600 .75rem var(--mono)}
+
+/* The studio palette runs through the entire portfolio. */
+.studio-theme{
+  --studio-paper:#f5f6ef;--studio-ink:#18221b;--studio-accent:#397300;
+  --studio-tint:#e4edda;--studio-secondary:#f2ca82;
+  background:var(--bg);min-height:100vh;
+}
+.studio-theme.palette-1{--studio-paper:#f8f1fa;--studio-ink:#31223a;--studio-accent:#754398;--studio-tint:#eadcf1;--studio-secondary:#efb3d3}
+.studio-theme.palette-2{--studio-paper:#fff4e5;--studio-ink:#352719;--studio-accent:#9b4b20;--studio-tint:#f5dfc4;--studio-secondary:#e99c79}
+:root:not([data-theme=dark]) .studio-theme{--bg:var(--studio-paper);--ink:var(--studio-ink);--accent:var(--studio-accent);--soft:var(--studio-tint)}
+.studio-theme nav{border-bottom:2px solid var(--line)}
+.studio-theme .hero{position:relative}
+.studio-theme .hero h1{font-weight:850}
+.studio-theme .hero .kicker{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:var(--soft)}
+.studio-theme .section:not(.hero){position:relative}
+.studio-theme .section:not(.hero)>.kicker{display:inline-block;border-bottom:3px solid var(--accent);padding-bottom:4px}
+.studio-theme .section h2{letter-spacing:-.055em}
+.studio-theme .box,.studio-theme .art-tile,.studio-theme .stats>div{box-shadow:3px 3px 0 var(--line)}
+.studio-theme .box,.studio-theme .art-tile{transition:transform .18s ease,box-shadow .18s ease}
+.studio-theme .art-tile:hover,.studio-theme .service-options button:hover{transform:translateY(-2px)}
+.studio-theme .project-art{background:linear-gradient(135deg,var(--accent),var(--studio-secondary));color:#20231b}
+.studio-theme .service-options button[aria-pressed=true]{box-shadow:3px 3px 0 var(--accent)}
+.studio-theme .gallery-images .art-tile:first-child{background:var(--soft)}
+.studio-theme .gallery-images .art-tile:first-child span:before{content:"✳";color:var(--accent);margin-right:8px}
+.studio-theme .actions a,.studio-theme .scene-caption button{border-radius:20px}
+@media(prefers-reduced-motion:reduce){.studio-theme *{transition:none!important}}

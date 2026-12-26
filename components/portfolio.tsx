@@ -37,6 +37,7 @@ export default function Portfolio() {
   const [notice, setNotice] = useState("");
   const [service, setService] = useState(0);
   const [artIndex, setArtIndex] = useState(0);
+  const [scene, setScene] = useState(0);
   const viewer = useRef<HTMLDialogElement>(null);
   function moveArt(direction: number) {
     setArtIndex(i => (i + direction + artworks.length) % artworks.length);
@@ -52,10 +53,10 @@ export default function Portfolio() {
     else setNotice("Command not found. Type help to explore.");
     setInput("");
   }
-  return <main className="site">
+  return <main className={`site studio-theme palette-${scene}`}>
     <a className="skip" href="#main-content">Skip to content</a>
     <nav aria-label="Main navigation">
-      <a className="brand" href="#home" onClick={() => setMenu(false)}>BV<span>_</span></a>
+      <a className="brand" href="#home" onClick={() => setMenu(false)}>Bhrugu Varia<span>_</span></a>
       <button className="menu-toggle" aria-expanded={menu} aria-controls="nav-links" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
@@ -68,6 +69,28 @@ export default function Portfolio() {
           <h1>AI systems.<br /><em>Visual stories.</em></h1>
           <p className="intro">I’m Bhrugu, a Computer Science student building dashboards, automation systems and useful interfaces.</p>
           <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
+        </div>
+        <div className="hero-studio">
+        <div className={`studio-scene scene-${scene}`}>
+          <svg viewBox="0 0 400 260" role="img" aria-label="Illustrated creative workspace with a computer, drawing tools and orbiting shapes">
+            <g className="orbit" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6"><ellipse cx="200" cy="132" rx="174" ry="87" transform="rotate(-15 200 132)"/></g>
+            <g stroke="#25332c" strokeWidth="3" strokeLinejoin="round">
+              <path d="M40 206 L208 150 L362 202 L194 254 Z" fill="var(--scene-floor)"/>
+              <path d="M99 76 L224 55 L246 146 L119 169 Z" fill="#25332c"/>
+              <path d="M108 84 L218 65 L236 137 L125 157 Z" fill="var(--scene-screen)"/>
+              <path d="M167 161 L185 157 L193 179 L173 185 Z" fill="#869c85"/>
+              <path d="M150 186 L195 174 L214 183 L170 196 Z" fill="#b7c9ad"/>
+              <path d="M121 103 L157 97 M125 113 L177 104 M128 123 L164 117" stroke="#397300"/>
+              <path d="M193 91 l16 12 -14 15 -15 -12 Z" fill="var(--scene-pop)"/>
+              <path d="M237 188 L273 175 L317 190 L280 204 Z" fill="#fff3cf"/>
+              <path d="M251 190 l29 -10 M260 194 l29 -10" stroke="#b79564"/>
+              <path d="M297 165 L318 159 L329 186 L307 192 Z" fill="var(--scene-pop)"/>
+              <path d="M304 161 l-4 -30 6 -1 5 29 M314 159 l4 -35 6 1 -4 36" fill="#f4bd6c"/>
+              <path d="M58 132 l13 -24 12 24 -12 22 Z" fill="var(--scene-pop)"/>
+              <circle cx="276" cy="62" r="13" fill="#f4bd6c"/>
+            </g>
+          </svg>
+          <div className="scene-caption"><span>STUDIO / 0{scene + 1}</span><button onClick={() => setScene((scene + 1) % 3)}>Change palette ↻</button></div>
         </div>
         <div className="terminal explorer">
           <div className="terminal-title"><span className="window-dots" aria-hidden="true"><i/><i/><i/></span><span>~/bhrugu/portfolio</span><small>PROFILE LAB</small></div>
@@ -86,6 +109,7 @@ export default function Portfolio() {
             <label htmlFor="command">$</label><input id="command" value={input} onChange={e => setInput(e.target.value)} placeholder="Try help or design" autoComplete="off" spellCheck={false}/>
             <button type="submit">Run</button>
           </form>
+        </div>
         </div>
       </section>
       <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
