@@ -326,3 +326,48 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
     drop-shadow(2px 5px 4px #30291d30);
 }
 .print-strip button img{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+
+/* Compact phone proportions */
+@media(max-width:600px){
+ .studio-theme nav{padding:5px 12px;gap:6px}
+ .studio-theme nav button{min-height:38px;padding:6px 9px}
+ .studio-theme .brand{font-size:1.05rem}
+ .studio-theme .section{padding:28px 16px;scroll-margin-top:54px}
+ .studio-theme .hero{gap:16px;padding:22px 16px}
+ .studio-theme .hero h1{font-size:clamp(3.25rem,15vw,5rem);line-height:.88;margin:12px 0 14px}
+ .studio-theme .hero .intro{font-size:1.05rem;line-height:1.4;margin:10px 0 14px}
+ .studio-theme .hero .kicker,.studio-theme .kicker{font-size:.65rem}
+ .studio-theme .actions{gap:7px}
+ .studio-theme .actions a{font-size:.78rem;min-height:40px;padding:7px 10px;gap:5px}
+ .edition-note{margin-top:16px;padding-top:8px;gap:10px;font-size:.58rem}
+ .catalogue-index{margin-top:8px;font-size:.65rem}
+ .catalogue-index a{padding:5px 0}
+ .studio-theme .hero-artwork{padding:6px;box-shadow:2px 2px 0 var(--line);max-width:360px;margin:auto}
+ .studio-theme .computer-plate{max-height:185px}
+ .studio-theme .artwork-top,.studio-theme .artwork-bottom{padding:6px 3px}
+ .studio-theme .artwork-top{font-size:.55rem}
+ .studio-theme .artwork-top button{min-height:30px;padding:4px 7px}
+ .studio-theme .artwork-bottom strong{font-size:1.2rem}
+ .studio-theme h2{font-size:clamp(1.75rem,8vw,2.3rem)}
+ .studio-theme .section:not(.hero){padding-block:26px}
+ .studio-theme .section:not(.hero) h3{font-size:1.35rem}
+ .artist-note{margin:14px 0 16px;padding-left:12px;font-size:.9rem}
+ .print-gallery{margin:12px 0;padding:4px 0}
+ .print-stage{gap:10px}
+ .print-enlarge img{height:clamp(175px,50vw,245px)}
+ .print-enlarge>span{font-size:.65rem;margin-top:6px}
+ .print-caption{padding-top:10px}
+ .print-caption p:not(.kicker){font-size:.88rem}
+ .print-controls{margin-top:8px;gap:8px}
+ .print-controls button{width:38px;height:38px}
+ .print-strip{padding-top:10px;gap:6px}
+ .print-strip button{flex-basis:54px}
+ .studio-theme #projects .project-image,.studio-theme #projects .project-art{height:110px}
+ .studio-theme #projects .project-body{padding:12px}
+ .studio-theme .box,.studio-theme .stats>div{padding:12px}
+ .studio-theme .project{padding:0}
+ .profile-dossier,.skill-explorer{margin:14px 0}
+ .dossier-page{padding:12px}
+ .dossier-page h3,.skill-story h3{font-size:1.4rem}
+ .service-options button{font-size:.85rem}
+}
