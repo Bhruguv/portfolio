@@ -150,11 +150,29 @@ export default function Portfolio() {
         </div>
       </section>
       <section id="gallery" className="section"><p className="kicker">06 / ILLUSTRATION ARCHIVE</p><h2>Graphic design <em>gallery.</em></h2>
-        <p>Select an illustration to view it at full size.</p>
-        <div className="project-grid gallery-images">
-          {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
-            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
-          </button>)}
+        <div className="print-gallery">
+          <div className="print-stage">
+            <button className="print-enlarge" type="button" aria-label={`Enlarge ${artworks[artIndex].title}`} onClick={() => viewer.current?.showModal()}>
+              <img key={artIndex} src={artworks[artIndex].src} alt={artworks[artIndex].title} loading="lazy"/>
+              <span>View full size <ArrowUpRight size={16}/></span>
+            </button>
+            <div className="print-caption" aria-live="polite">
+              <p className="kicker">PLATE / {String(artIndex + 1).padStart(2, "0")}</p>
+              <h3>{artworks[artIndex].title}</h3>
+              <p className="print-category">{artworks[artIndex].category}</p>
+              <p>{artworks[artIndex].description}</p>
+              <div className="print-controls">
+                <button type="button" onClick={() => moveArt(-1)} aria-label="Previous artwork">←</button>
+                <span>{String(artIndex + 1).padStart(2, "0")} / {String(artworks.length).padStart(2, "0")}</span>
+                <button type="button" onClick={() => moveArt(1)} aria-label="Next artwork">→</button>
+              </div>
+            </div>
+          </div>
+          <div className="print-strip" aria-label="Choose an illustration">
+            {artworks.map((art, i) => <button type="button" key={art.src} aria-pressed={artIndex === i} aria-label={`Show ${art.title}`} onClick={() => setArtIndex(i)}>
+              <img src={art.src} alt="" loading="lazy"/><span>0{i + 1}</span>
+            </button>)}
+          </div>
         </div>
         <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); moveArt(e.key === "ArrowLeft" ? -1 : 1); }
