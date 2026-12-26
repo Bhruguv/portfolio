@@ -318,3 +318,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
     drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
     drop-shadow(2px 5px 4px #30291d30);
 }
+
+/* Consistent white die cut outline throughout the illustration archive */
+.print-enlarge img,.print-strip button img,.art-viewer img{
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(2px 5px 4px #30291d30);
+}
+.print-strip button img{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
