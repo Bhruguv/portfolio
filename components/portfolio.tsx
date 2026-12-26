@@ -1,29 +1,85 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Braces, Code2, ExternalLink, MapPin, Moon, Send, Sparkles, Sun, Terminal } from "lucide-react";
+import { useState } from "react";
+import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, skills, stats } from "@/data/content";
 
-const rise = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: .55, ease: [.22, 1, .36, 1] } } };
-const Reveal = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <motion.div className={className} variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: .18 }}>{children}</motion.div>;
+const sections = ["About", "Experience", "Projects", "Gallery", "Contact"];
+const cases = [
+  { problem: "Debt information can be scattered across multiple sources.", contribution: "Built a dashboard to organize debts and generate repayment plans.", result: "A unified view of debt and actionable repayment suggestions." },
+  { problem: "Flight status information needs a clear search interface.", contribution: "Contributed to search views, data retrieval and accessible UI in a course team.", result: "A working flight search experience." },
+  { problem: "Manual prospecting took substantial time.", contribution: "Designed an n8n email outreach pipeline around client requirements.", result: "Approximately 70% less manual prospecting time." },
+  { problem: "Create a cohesive visual identity for a campaign.", contribution: "Developed illustration led art direction and social visuals.", result: "A consistent visual system for digital storytelling." }
+];
+const commands: Record<string, string> = {
+  whoami: "Bhrugu Varia · Computer Science student at the University of Regina",
+  skills: skills.map(s => s.title + ": " + s.items.join(", ")).join("\n"),
+  projects: projects.map(p => p.title).join(" · "),
+  help: "Available commands: whoami, skills, projects, help, clear"
+};
 
 export default function Portfolio() {
-  const [dark, setDark] = useState(false); const [loaded, setLoaded] = useState(false); const [dragging, setDragging] = useState(false); const rail = useRef<HTMLElement>(null); const drag = useRef({ startX: 0, startLeft: 0 }); const touch = useRef({ x: 0, y: 0 });
-  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
-  useEffect(() => { const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; const timer = setTimeout(() => setLoaded(true), reduced ? 0 : 600); return () => clearTimeout(timer); }, []);
-  return <main className={loaded ? "loaded" : ""}>
-    <div className="preloader"><Code2 size={22} /> BHRUGU.VARIA</div>
-    <nav><a className="brand" href="#home">BV<span>_</span></a><div className="links">{["home", "about", "experience", "projects", "skills", "contact"].map((item, i) => <a href={`#${item}`} key={item}><small>0{i + 1}</small>{item}</a>)}</div><button aria-label="Toggle colour theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button></nav>
-    <aside className="scroll-hint"><span>SWIPE / DRAG</span><i /><span>→</span></aside>
-    <div className="rail-controls" aria-label="Sideways scroll controls"><button onClick={() => rail.current?.scrollBy({ left: -innerWidth * .85, behavior: "smooth" })} aria-label="Scroll left">←</button><button onClick={() => rail.current?.scrollBy({ left: innerWidth * .85, behavior: "smooth" })} aria-label="Scroll right">→</button></div>
-    <section className={`horiz-rail ${dragging ? "dragging" : ""}`} ref={rail} aria-label="Portfolio sections — swipe or drag sideways to browse" onWheel={event => { if (innerWidth <= 760) return; event.preventDefault(); event.currentTarget.scrollLeft += event.deltaX || event.deltaY; }} onPointerDown={event => { if (innerWidth <= 760) return; drag.current = { startX: event.clientX, startLeft: event.currentTarget.scrollLeft }; event.currentTarget.setPointerCapture(event.pointerId); setDragging(true); }} onPointerMove={event => { if (!dragging) return; event.currentTarget.scrollLeft = drag.current.startLeft - (event.clientX - drag.current.startX); }} onPointerUp={event => { if (!dragging) return; event.currentTarget.releasePointerCapture(event.pointerId); setDragging(false); }} onPointerCancel={() => setDragging(false)} onTouchStart={event => { const finger = event.touches[0]; touch.current = { x: finger.clientX, y: finger.clientY }; }} onTouchEnd={event => { const finger = event.changedTouches[0]; const dx = finger.clientX - touch.current.x; const dy = finger.clientY - touch.current.y; if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return; event.currentTarget.scrollBy({ left: dx < 0 ? innerWidth : -innerWidth, behavior: "smooth" }); }}>
-      <section id="home" className="panel hero"><div className="grid" /><div className="glow" /><div className="hero-copy"><p className="eyebrow"><MapPin size={14} /> REGINA, SK, CANADA · <span>AVAILABLE_FOR_CO-OP</span></p><h1><span>AI systems.</span><span>Visual <em>stories.</em></span></h1><p>I’m Bhrugu — a Computer Science student focused on data analytics, IT support, and business technology. I build reliable dashboards, automation systems, and useful interfaces.</p><div className="actions"><a className="primary" href="#projects">View builds <ArrowRight size={17} /></a><a href="#contact">Start a conversation <Send size={15} /></a></div></div><div className="terminal-card" aria-label="Terminal showing profile information"><div className="terminal-head"><span /><span /><span /><b>~/bhrugu/portfolio</b></div><p><i>$</i> whoami</p><strong>bhrugu_varia</strong><p><i>$</i> cat focus.txt</p><span>DATA · AUTOMATION · IT OPS</span><p><i>$</i> status</p><mark><b /> open_to_work</mark><p className="cursor"><i>$</i> _</p></div><div className="side-scroll-label" aria-hidden="true"><span>←</span><i /><b>SCROLL SIDEWAYS</b><i /><span>→</span></div></section>
-      <section id="about" className="panel about-panel"><header className="panel-title"><p className="eyebrow">01 — PROFILE.MD</p><h2>Logic with a<br /><em>human layer.</em></h2></header><div className="about-layout"><Reveal><div className="bio"><p>I’m a B.Sc. Computer Science student at the University of Regina, working at the intersection of data analytics, IT support, and business technology. My experience spans ETL workflows, interactive dashboards, transaction processing, client data, and AI-powered automation—always with a focus on accuracy and clear communication.</p><p>I enjoy turning operational data into useful systems. As founder of <a href={site.illustrator} target="_blank">_theilluminator ↗</a>, I also use illustration and campaign design as tools for connection.</p><p className="current"><Sparkles size={16} /><b>NOW_RUNNING:</b> Front End Assistant at Costco Wholesale · Seeking co-op roles in data, IT, and business technology</p></div></Reveal><Reveal><aside className="facts"><div className="facts-head"><Braces size={20} /><span>QUICK_FACTS.JSON</span></div><code>{`{\n  location: "Regina, SK",\n  program: "U of R Computer Science",\n  focus: ["data", "automation", "IT operations"]\n}`}</code></aside></Reveal></div><div className="stats">{stats.map((stat, i) => <Reveal key={stat.label}><small>METRIC_0{i + 1}</small><strong>{stat.value}</strong><span>{stat.label}</span></Reveal>)}</div></section>
-      <section id="experience" className="panel experience-panel"><header className="panel-title"><p className="eyebrow">02 — GIT LOG / EXPERIENCE</p><h2>Things I’ve<br /><em>shipped.</em></h2></header><div className="experience-list">{experience.map((item, i) => <Reveal className="job" key={item.company}><div className="job-index">0{i + 1}<span /></div><article><p className="period">{item.period} · {item.place}</p><h3>{item.role}</h3><h4>{item.company}</h4><ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul></article></Reveal>)}</div><Reveal className="lead"><span>LEADERSHIP_COMMIT · 2024</span><h3>Marketing Head — Diwali Gala</h3><p>Led budget tracking, vendor coordination, sponsorship procurement, and financial reporting for a 200+ attendee event.</p></Reveal></section>
-      <section id="projects" className="panel projects-panel"><header className="panel-title"><p className="eyebrow">03 — REPOSITORIES</p><h2>Systems, stories,<br /><em>signals.</em></h2><p className="project-intro">Selected builds at the intersection of technology, financial clarity, and visual expression.</p></header><div className="cards">{projects.map(project => <Reveal key={project.title}><article className={`card ${project.style}`}><div className="art"><span>{project.num}</span><i /><i /><i /><code>&lt;/&gt;</code></div><div className="cardcopy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.text}</p><ul>{project.items.map(item => <li key={item}>{item}</li>)}</ul><footer><div>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href={project.url} target={project.url.startsWith("http") ? "_blank" : undefined}>Open <ArrowUpRight size={17} /></a></footer></div></article></Reveal>)}</div></section>
-      <section id="skills" className="panel skills-panel"><header className="panel-title"><p className="eyebrow">04 — STACK.TRACE</p><h2>Fluent across<br /><em>the stack.</em></h2></header><div className="skillset">{skills.map((group, i) => <Reveal className="skill" key={group.title}><span>0{i + 1}</span><h3>{group.title}</h3><div>{group.items.map(item => <b key={item}>{item}</b>)}</div></Reveal>)}</div><div className="binary-strip">01000010 01010110 · BUILDING INTERFACES / AUTOMATING THE REPETITIVE / LEARNING IN PUBLIC · 01000010 01010110</div></section>
-      <section id="contact" className="panel contact"><div><p className="eyebrow">05 — CONNECT()</p><h2>Let’s build<br /><em>something.</em></h2><p>Open to co-op placements, internships, and interesting projects.</p><a className="email" href={`mailto:${site.email}`}><Terminal size={19} />{site.email}<ArrowUpRight size={20} /></a><div className="social"><a href={site.linkedin} target="_blank">LinkedIn <ExternalLink size={14} /></a><a href={site.illustrator} target="_blank">_theilluminator <ExternalLink size={14} /></a></div></div><footer className="sitefooter"><span>© 2026 Bhrugu Varia</span><span>Next.js · TypeScript · Motion</span><a href="#home">return_to_start()</a></footer></section>
-    </section>
+  const [dark, setDark] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [input, setInput] = useState("");
+  const [history, setHistory] = useState(["$ whoami", commands.whoami]);
+  return <main className="site">
+    <a className="skip" href="#main-content">Skip to content</a>
+    <nav aria-label="Main navigation">
+      <a className="brand" href="#home" onClick={() => setMenu(false)}>BV<span>_</span></a>
+      <button className="menu-toggle" aria-expanded={menu} aria-controls="nav-links" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
+        {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
+      </div>
+      <button aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button>
+    </nav>
+    <div id="main-content">
+      <section id="home" className="hero section">
+        <div><p className="kicker">REGINA, SK · AVAILABLE FOR CO-OP</p>
+          <h1>AI systems.<br /><em>Visual stories.</em></h1>
+          <p className="intro">I’m Bhrugu, a Computer Science student building dashboards, automation systems and useful interfaces.</p>
+          <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
+        </div>
+        <div className="terminal">
+          <div className="terminal-title">● ● ● <span>~/bhrugu/portfolio</span></div>
+          <div className="terminal-output" aria-live="polite">{history.map((line, i) => <div key={i}>{line}</div>)}</div>
+          <form onSubmit={e => { e.preventDefault(); const cmd = input.trim().toLowerCase(); if (!cmd) return; setHistory(old => cmd === "clear" ? [] : [...old, "$ " + cmd, commands[cmd] ?? "Unknown command. Type help."]); setInput(""); }}>
+            <label htmlFor="command">$</label><input id="command" value={input} onChange={e => setInput(e.target.value)} placeholder="Try skills or projects" autoComplete="off" spellCheck={false}/>
+            <button type="submit">Run</button>
+          </form>
+        </div>
+      </section>
+      <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
+        <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
+        <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
+        <div className="stats">{stats.map(s => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
+      </section>
+      <section id="experience" className="section"><p className="kicker">02 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
+        <div className="stack">{experience.map(x => <article className="box" key={x.company}><p className="kicker">{x.period} · {x.place}</p><h3>{x.role}</h3><p>{x.company}</p><ul>{x.points.map(p => <li key={p}>{p}</li>)}</ul></article>)}</div>
+        <article className="box"><h3>Marketing Head — Diwali Gala</h3><p>Led budget tracking, vendor coordination and sponsorship procurement for a 200+ attendee event.</p></article>
+      </section>
+      <section id="projects" className="section"><p className="kicker">03 / PROJECTS</p><h2>Selected <em>work.</em></h2>
+        <div className="project-grid">{projects.map((p, i) => <article className={`box project ${p.style}`} key={p.title}>
+          {i === 0 ? <img className="project-image" src="/projects/debtburster.png" alt="Debt Burster application preview"/> : <div className="project-art" aria-hidden="true"><span>{p.num}</span> / {p.type}</div>}
+          <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+            <details><summary>Read case study</summary><dl><dt>Problem</dt><dd>{cases[i].problem}</dd><dt>Contribution</dt><dd>{cases[i].contribution}</dd><dt>Tools</dt><dd>{p.tags.join(", ")}</dd><dt>Result</dt><dd>{cases[i].result}</dd></dl></details>
+            <a href={p.url}>{p.url.startsWith("http") ? "Visit project" : "Ask about project"} <ArrowUpRight size={16}/></a>
+          </div></article>)}</div>
+      </section>
+      <section id="gallery" className="section"><p className="kicker">04 / DESIGN</p><h2>Graphic design <em>gallery.</em></h2>
+        <div className="project-grid gallery-images">
+          <figure><img src="/projects/illustration-01.png" alt="Illustration study one"/><figcaption>Illustration study 01</figcaption></figure>
+          <figure><img src="/projects/illustration-02.png" alt="Illustration study two"/><figcaption>Illustration study 02</figcaption></figure>
+        </div>
+        <article className="box project lum"><div className="project-art" aria-hidden="true"><span>LUM</span> / Visual identity</div><div className="project-body"><h3>The LUM Campaign</h3><p>Illustration, campaign art direction and digital storytelling from _theilluminator.</p><a href={site.illustrator}>View work on Instagram <ArrowUpRight size={16}/></a></div></article>
+      </section>
+      <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
+        <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
+      </section>
+      <section id="contact" className="section"><p className="kicker">06 / CONTACT</p><h2>Let’s <em>connect.</em></h2><p>Open to co-op placements, internships and interesting projects.</p>
+        <div className="actions"><a className="primary" href={`mailto:${site.email}`}>Email me</a><a href={site.linkedin}>LinkedIn <ArrowUpRight size={16}/></a></div>
+      </section>
+    </div>
+    <footer>© Bhrugu Varia · <a href="#home">Back to top</a></footer>
   </main>;
 }
