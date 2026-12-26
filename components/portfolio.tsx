@@ -6,12 +6,7 @@ import { experience, projects, site, skills, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
-  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful world built around LUM Mobile, combining a character, cityscape and floating island into one campaign scene." },
-  { src: "/projects/football-portrait.webp", title: "Football portrait", category: "Portrait", description: "A split-color portrait exploring football identity through contrasting team colors." },
-  { src: "/projects/illustrated-scene.webp", title: "Illustrated adventure", category: "Narrative illustration", description: "A character-driven scene with expressive movement and a colorful environment." },
-  { src: "/projects/portrait-study.webp", title: "Portrait study", category: "Portrait", description: "A stylized portrait using bold contours and a warm color palette." },
-  { src: "/projects/figure-study.webp", title: "Figure study", category: "Figure", description: "An expressive figure study focused on gesture and form." },
-  { src: "/projects/color-portrait.webp", title: "Color portrait", category: "Portrait", description: "A portrait study exploring graphic shadows and color contrast." }
+  { src: "/projects/football-portrait.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." }
 ];
 const offerings = [
   { title: "Web interfaces", category: "Build", description: "Responsive websites and useful interfaces for your ideas or business.", deliverables: ["Responsive page layouts", "Interactive UI components", "Source code and handoff"], process: ["Discuss goals and audience", "Design the page structure", "Build and refine the interface"] },
