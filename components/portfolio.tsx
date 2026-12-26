@@ -7,7 +7,10 @@ import { experience, projects, site, stats } from "@/data/content";
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
   { src: "/projects/football-cutout.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." },
-  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful campaign world built around LUM Mobile, combining character and cityscape." }
+  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful campaign world built around LUM Mobile, combining character and cityscape." },
+  { src: "/projects/samay-latent.webp", title: "India’s Got Latent", category: "Editorial illustration", description: "A colorful illustration of Samay Raina and the stage of India’s Got Latent." },
+  { src: "/projects/yamal-cutout.webp", title: "Lamine Yamal", category: "Football illustration", description: "A gesture study of Yamal celebrating on the pitch." },
+  { src: "/projects/delivery-cutout.webp", title: "Food delivery", category: "Social illustration", description: "An editorial illustration depicting a food delivery worker carrying an order." }
 ];
 const offerings = [
   { title: "Graphic design", category: "Create", description: "Visual design for brands, campaigns and digital content, from the first concept to final assets.", deliverables: ["Brand identity and logo concepts", "Illustration, posters and social graphics", "Campaign visuals and export files"], process: ["Discuss your audience and visual direction", "Explore concepts and refine the design", "Deliver assets in the formats you need"] },
