@@ -71,27 +71,16 @@ export default function Portfolio() {
           <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
         </div>
         <div className="hero-studio">
-        <div className={`studio-scene scene-${scene}`}>
-          <svg viewBox="0 0 400 260" role="img" aria-label="Illustrated creative workspace with a computer, drawing tools and orbiting shapes">
-            <g className="orbit" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6"><ellipse cx="200" cy="132" rx="174" ry="87" transform="rotate(-15 200 132)"/></g>
-            <g stroke="#25332c" strokeWidth="3" strokeLinejoin="round">
-              <path d="M40 206 L208 150 L362 202 L194 254 Z" fill="var(--scene-floor)"/>
-              <path d="M99 76 L224 55 L246 146 L119 169 Z" fill="#25332c"/>
-              <path d="M108 84 L218 65 L236 137 L125 157 Z" fill="var(--scene-screen)"/>
-              <path d="M167 161 L185 157 L193 179 L173 185 Z" fill="#869c85"/>
-              <path d="M150 186 L195 174 L214 183 L170 196 Z" fill="#b7c9ad"/>
-              <path d="M121 103 L157 97 M125 113 L177 104 M128 123 L164 117" stroke="#397300"/>
-              <path d="M193 91 l16 12 -14 15 -15 -12 Z" fill="var(--scene-pop)"/>
-              <path d="M237 188 L273 175 L317 190 L280 204 Z" fill="#fff3cf"/>
-              <path d="M251 190 l29 -10 M260 194 l29 -10" stroke="#b79564"/>
-              <path d="M297 165 L318 159 L329 186 L307 192 Z" fill="var(--scene-pop)"/>
-              <path d="M304 161 l-4 -30 6 -1 5 29 M314 159 l4 -35 6 1 -4 36" fill="#f4bd6c"/>
-              <path d="M58 132 l13 -24 12 24 -12 22 Z" fill="var(--scene-pop)"/>
-              <circle cx="276" cy="62" r="13" fill="#f4bd6c"/>
-            </g>
-          </svg>
-          <div className="scene-caption"><span>STUDIO / 0{scene + 1}</span><button onClick={() => setScene((scene + 1) % 3)}>Change palette ↻</button></div>
+        <div className="hero-artwork">
+          <div className="artwork-top"><span>THE ILLUMINATOR</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Palette 0{scene + 1} ↻</button></div>
+          <img src="/projects/lum-campaign.webp" alt="LUM Island campaign illustration"/>
+          <div className="artwork-bottom"><div><small>FEATURED ARTWORK</small><strong>LUM Island</strong></div><a href="#gallery" aria-label="Explore artwork gallery"><ArrowUpRight size={22}/></a></div>
         </div>
+        </div>
+      </section>
+      <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
+        <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
+        <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
         <div className="terminal explorer">
           <div className="terminal-title"><span className="window-dots" aria-hidden="true"><i/><i/><i/></span><span>~/bhrugu/portfolio</span><small>PROFILE LAB</small></div>
           <div className="explorer-tabs" aria-label="Explore profile views">
@@ -110,11 +99,6 @@ export default function Portfolio() {
             <button type="submit">Run</button>
           </form>
         </div>
-        </div>
-      </section>
-      <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
-        <p>I’m a B.Sc. Computer Science student at the University of Regina, focused on data analytics, IT support and business technology. I enjoy turning operational data into useful systems.</p>
-        <p>I also create illustration and campaign design through <a href={site.illustrator}>_theilluminator</a>.</p>
         <div className="stats">{stats.map(s => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
       </section>
       <section id="experience" className="section"><p className="kicker">02 / EXPERIENCE</p><h2>Work <em>history.</em></h2>
