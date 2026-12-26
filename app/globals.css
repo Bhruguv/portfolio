@@ -311,3 +311,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .artist-note{max-width:72ch;margin:22px 0 30px;padding-left:18px;border-left:2px solid var(--accent)}
 .artist-note p:not(.kicker){color:var(--muted)}
 .artist-note .kicker{color:var(--accent);letter-spacing:.1em}
+
+/* Die cut edges for the illustrated figures */
+.sticker-art .print-enlarge img{
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(2px 5px 4px #30291d30);
+}

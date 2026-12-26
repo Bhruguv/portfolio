@@ -7,7 +7,7 @@ import { experience, projects, site, stats } from "@/data/content";
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
   { src: "/projects/football-cutout.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." },
-  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful campaign world built around LUM Mobile, combining character and cityscape." },
+  { src: "/projects/lum-clean.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful campaign world built around LUM Mobile, combining character and cityscape." },
   { src: "/projects/samay-latent.webp", title: "India’s Got Latent", category: "Editorial illustration", description: "A colorful illustration of Samay Raina and the stage of India’s Got Latent." },
   { src: "/projects/yamal-cutout.webp", title: "Lamine Yamal", category: "Football illustration", description: "A gesture study of Yamal celebrating on the pitch." },
   { src: "/projects/delivery-cutout.webp", title: "Food delivery", category: "Social illustration", description: "An editorial illustration depicting a food delivery worker carrying an order." }
@@ -194,7 +194,7 @@ export default function Portfolio() {
           <p>I start with a subject and a rough sketch, then build the shapes, outlines and colors until the image has its own character. This archive brings together the pieces I’ve made along the way.</p>
         </div>
         <div className="print-gallery">
-          <div className="print-stage">
+          <div className={`print-stage ${artIndex === 3 || artIndex === 4 ? "sticker-art" : ""}`}>
             <button className="print-enlarge" type="button" aria-label={`Enlarge ${artworks[artIndex].title}`} onClick={() => viewer.current?.showModal()}>
               <img key={artIndex} src={artworks[artIndex].src} alt={artworks[artIndex].title} loading="lazy"/>
               <span>View full size <ArrowUpRight size={16}/></span>
