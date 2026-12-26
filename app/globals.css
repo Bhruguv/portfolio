@@ -371,3 +371,21 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .dossier-page h3,.skill-story h3{font-size:1.4rem}
  .service-options button{font-size:.85rem}
 }
+
+.mobile-entries{display:none}
+@media(max-width:600px){
+ .studio-theme .hero-studio{display:none}
+ .studio-theme .hero{padding-bottom:24px}
+ .studio-theme .hero h1{font-size:clamp(3.5rem,16vw,5rem)}
+ .studio-theme .print-enlarge img{height:clamp(260px,78vw,420px)}
+ .studio-theme #skills .skill-explorer,.studio-theme #services .services-layout{display:none}
+ .mobile-entries{display:block;margin-top:14px;border-top:3px double var(--line)}
+ .mobile-entry{border-bottom:1px solid var(--line)}
+ .mobile-entry>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:46px;padding:9px 2px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:.95rem}
+ .mobile-entry>button[aria-expanded=true]{color:var(--accent)}
+ .mobile-entry-body{padding:0 4px 12px;color:var(--muted);font-size:.9rem;line-height:1.45}
+ .mobile-entry-body p{margin:6px 0}
+ .mobile-entry-body ul{padding-left:18px;margin:8px 0}
+ .mobile-entry-body .file-tags{margin:6px 0 10px}
+ .mobile-entry-body a{display:inline-flex;align-items:center;gap:4px;min-height:40px}
+}

@@ -69,7 +69,7 @@ export default function Portfolio() {
   function moveArt(direction: number) {
     setArtIndex(i => (i + direction + artworks.length) % artworks.length);
   }
-  const selected = offerings[service];
+  const selected = offerings[Math.max(0, service)];
   return <main className={`site studio-theme palette-${scene}`}>
     <a className="skip" href="#main-content">Skip to content</a>
     <nav ref={navigation} aria-label="Main navigation">
@@ -160,22 +160,34 @@ export default function Portfolio() {
       </section>
       <section id="skills" className="section"><p className="kicker">04 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
         <p>Select a skill area to see how I apply it.</p>
+        <div className="mobile-entries">
+          {skillExamples.map((s, i) => <div className="mobile-entry" key={s.title}>
+            <button type="button" aria-expanded={skill === i} onClick={() => setSkill(skill === i ? -1 : i)}><span>0{i + 1} / {s.title}</span><span aria-hidden="true">{skill === i ? "−" : "+"}</span></button>
+            {skill === i && <div className="mobile-entry-body"><div className="file-tags">{s.tools.map(t => <span key={t}>{t}</span>)}</div><p>{s.use}</p><p><strong>In practice:</strong> {s.example}</p></div>}
+          </div>)}
+        </div>
         <div className="skill-explorer">
           <div className="skill-choices" aria-label="Skill areas">
             {skillExamples.map((s, i) => <button key={s.title} type="button" aria-pressed={skill === i} onClick={() => setSkill(i)}><span>0{i + 1}</span> {s.title}</button>)}
           </div>
           <article className="skill-story" aria-live="polite">
             <p className="kicker">SKILL NOTE / 0{skill + 1}</p>
-            <h3>{skillExamples[skill].title}</h3>
-            <div className="file-tags">{skillExamples[skill].tools.map(t => <span key={t}>{t}</span>)}</div>
-            <h4>How I use it</h4><p>{skillExamples[skill].use}</p>
-            <h4>In practice</h4><p>{skillExamples[skill].example}</p>
+            <h3>{skillExamples[Math.max(0, skill)].title}</h3>
+            <div className="file-tags">{skillExamples[Math.max(0, skill)].tools.map(t => <span key={t}>{t}</span>)}</div>
+            <h4>How I use it</h4><p>{skillExamples[Math.max(0, skill)].use}</p>
+            <h4>In practice</h4><p>{skillExamples[Math.max(0, skill)].example}</p>
           </article>
         </div>
       </section>
       <section id="services" className="section">
         <p className="kicker">05 / SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
         <p>Explore an offering to see what we could build together.</p>
+        <div className="mobile-entries">
+          {offerings.map((s, i) => <div className="mobile-entry" key={s.title}>
+            <button type="button" aria-expanded={service === i} onClick={() => setService(service === i ? -1 : i)}><span>0{i + 1} / {s.title}</span><span aria-hidden="true">{service === i ? "−" : "+"}</span></button>
+            {service === i && <div className="mobile-entry-body"><p>{s.description}</p><ul>{s.deliverables.map(d => <li key={d}>{d}</li>)}</ul><a href={`mailto:${site.email}?subject=${encodeURIComponent("Project inquiry: " + s.title)}`}>Discuss this service <ArrowUpRight size={15}/></a></div>}
+          </div>)}
+        </div>
         <div className="services-layout">
           <div className="service-options" aria-label="Choose a service">
             {offerings.map((s, i) => <button key={s.title} type="button" aria-pressed={service === i} onClick={() => setService(i)}><small>0{i + 1} / {s.category}</small><strong>{s.title}</strong></button>)}
