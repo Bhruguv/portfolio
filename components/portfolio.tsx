@@ -65,14 +65,15 @@ export default function Portfolio() {
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
-        <div><p className="kicker">REGINA, SK · AVAILABLE FOR CO-OP</p>
-          <h1>AI systems.<br /><em>Visual stories.</em></h1>
-          <p className="intro">I’m Bhrugu, a Computer Science student building dashboards, automation systems and useful interfaces.</p>
+        <div className="hero-copy"><p className="kicker">PERSONAL PORTFOLIO / VOL. 01</p>
+          <h1>Bhrugu<br /><em>Varia.</em></h1>
+          <p className="intro">Computer Science student, builder and illustrator. Based in Regina, Canada.</p>
           <div className="actions"><a className="primary" href="#projects">Explore projects <ArrowUpRight size={17}/></a><a href="/Bhrugu-Varia-Resume.pdf" download><ArrowDownToLine size={17}/> Download resume</a></div>
+          <div className="edition-note"><span>REGINA, SK</span><span>AVAILABLE FOR CO-OP</span></div>
         </div>
         <div className="hero-studio">
         <div className="hero-artwork">
-          <div className="artwork-top"><span>THE ILLUMINATOR</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Palette 0{scene + 1} ↻</button></div>
+          <div className="artwork-top"><span>FIG. 01 / THE ILLUMINATOR</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Ink 0{scene + 1} ↻</button></div>
           <img src="/projects/lum-campaign.webp" alt="LUM Island campaign illustration"/>
           <div className="artwork-bottom"><div><small>FEATURED ARTWORK</small><strong>LUM Island</strong></div><a href="#gallery" aria-label="Explore artwork gallery"><ArrowUpRight size={22}/></a></div>
         </div>
