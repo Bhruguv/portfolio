@@ -2,17 +2,28 @@
 
 import { useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import { experience, projects, site, skills, stats } from "@/data/content";
+import { experience, projects, site, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
 const artworks = [
-  { src: "/projects/football-cutout.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." }
+  { src: "/projects/football-cutout.webp", title: "Messi & Ronaldo", category: "Football portrait", description: "A split portrait exploring the visual contrast between two football icons." },
+  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful campaign world built around LUM Mobile, combining character and cityscape." }
 ];
 const offerings = [
+  { title: "Graphic design", category: "Create", description: "Visual design for brands, campaigns and digital content, from the first concept to final assets.", deliverables: ["Brand identity and logo concepts", "Illustration, posters and social graphics", "Campaign visuals and export files"], process: ["Discuss your audience and visual direction", "Explore concepts and refine the design", "Deliver assets in the formats you need"] },
+  { title: "Google advertising", category: "Advertise", description: "Plan and manage Google Ads campaigns around your business goals and audience.", deliverables: ["Campaign and keyword planning", "Ad copy and campaign setup", "Performance reporting and refinements"], process: ["Define your goals and budget", "Plan campaigns and prepare ads", "Review performance and suggest changes"] },
+  { title: "Business data systems", category: "Manage", description: "Build systems where users submit information, your business stores it, and your team can find and use it later.", deliverables: ["Forms and data collection interfaces", "Structured databases and records", "Search, reporting and workflow integration"], process: ["Map what information you collect", "Design input forms and data storage", "Build views and workflows for using the records"] },
+  { title: "Custom business bots", category: "Assist", description: "Create tailored bots that answer common questions or help staff carry out routine business tasks.", deliverables: ["Conversation and task design", "Bot integration with approved business sources", "Handoff and usage documentation"], process: ["Identify questions and tasks", "Design the conversation and connect tools", "Review responses and refine the experience"] },
   { title: "Web interfaces", category: "Build", description: "Responsive websites and useful interfaces for your ideas or business.", deliverables: ["Responsive page layouts", "Interactive UI components", "Source code and handoff"], process: ["Discuss goals and audience", "Design the page structure", "Build and refine the interface"] },
   { title: "Data dashboards", category: "Analyze", description: "Turn scattered data into clear reports and visual views for decisions.", deliverables: ["Data preparation", "Interactive charts and reports", "Dashboard handoff"], process: ["Review your data and questions", "Define key metrics", "Build and refine the dashboard"] },
-  { title: "Workflow automation", category: "Automate", description: "Reduce repetitive work with connected workflows and practical integrations.", deliverables: ["Workflow mapping", "n8n automation", "Setup and usage notes"], process: ["Map the manual process", "Connect the workflow steps", "Review results and hand off"] },
-  { title: "Graphic design", category: "Create", description: "Create expressive illustrations and campaign visuals with a consistent identity.", deliverables: ["Campaign concepts", "Illustration and social graphics", "Digital asset exports"], process: ["Discuss the creative brief", "Explore visual directions", "Refine and deliver assets"] }
+  { title: "Workflow automation", category: "Automate", description: "Reduce repetitive work with connected workflows and practical integrations.", deliverables: ["Workflow mapping", "n8n automation", "Setup and usage notes"], process: ["Map the manual process", "Connect the workflow steps", "Review results and hand off"] }
+];
+const skillExamples = [
+  { title: "Data & analytics", tools: ["Power BI", "SQL", "Excel", "ETL"], use: "I clean and combine datasets, define useful metrics and build dashboards that make trends easy to understand.", example: "At 10X Digital Advertising Agency, I built marketing dashboards and prepared multi-channel data for analysis." },
+  { title: "Programming", tools: ["Python", "JavaScript", "Java", "C / C++"], use: "I use code to build application logic, work with data and connect interfaces to services.", example: "Debt Burster brings debt tracking and repayment suggestions into a single web interface." },
+  { title: "Automation", tools: ["n8n", "API integration", "PowerShell"], use: "I connect tools and automate repeated steps so teams spend less time transferring information manually.", example: "At Crest Technologies, I designed an outreach workflow that reduced manual prospecting time by about 70%." },
+  { title: "IT operations", tools: ["Windows", "macOS", "Linux", "Active Directory"], use: "I use operating system and support tools to organize work, troubleshoot everyday issues and assist users.", example: "I apply structured troubleshooting and documentation to help keep technical tasks clear and repeatable." },
+  { title: "Visual design", tools: ["Figma", "Canva", "Inkscape"], use: "I develop visual concepts, create illustrations and prepare consistent graphics for campaigns and digital interfaces.", example: "The LUM campaign combines character illustration and a distinctive visual world." }
 ];
 const cases = [
   { problem: "Debt information can be scattered across multiple sources.", contribution: "Built a dashboard to organize debts and generate repayment plans.", result: "A unified view of debt and actionable repayment suggestions." },
@@ -31,6 +42,7 @@ export default function Portfolio() {
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
+  const [skill, setSkill] = useState(0);
   const [artIndex, setArtIndex] = useState(0);
   const [scene, setScene] = useState(0);
   const viewer = useRef<HTMLDialogElement>(null);
@@ -127,7 +139,19 @@ export default function Portfolio() {
         <article className="box"><h3>Marketing Head — Diwali Gala</h3><p>Led budget tracking, vendor coordination and sponsorship procurement for a 200+ attendee event.</p></article>
       </section>
       <section id="skills" className="section"><p className="kicker">04 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
-        <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
+        <p>Select a skill area to see how I apply it.</p>
+        <div className="skill-explorer">
+          <div className="skill-choices" aria-label="Skill areas">
+            {skillExamples.map((s, i) => <button key={s.title} type="button" aria-pressed={skill === i} onClick={() => setSkill(i)}><span>0{i + 1}</span> {s.title}</button>)}
+          </div>
+          <article className="skill-story" aria-live="polite">
+            <p className="kicker">SKILL NOTE / 0{skill + 1}</p>
+            <h3>{skillExamples[skill].title}</h3>
+            <div className="file-tags">{skillExamples[skill].tools.map(t => <span key={t}>{t}</span>)}</div>
+            <h4>How I use it</h4><p>{skillExamples[skill].use}</p>
+            <h4>In practice</h4><p>{skillExamples[skill].example}</p>
+          </article>
+        </div>
       </section>
       <section id="services" className="section">
         <p className="kicker">05 / SERVICES / WORK WITH ME</p><h2>What I can <em>create.</em></h2>
