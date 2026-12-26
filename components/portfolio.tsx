@@ -6,10 +6,12 @@ import { experience, projects, site, skills, stats } from "@/data/content";
 
 const sections = ["About", "Experience", "Projects", "Services", "Gallery", "Contact"];
 const artworks = [
-  { src: "/projects/illustration-01.png", title: "Illustration study 01" },
-  { src: "/projects/illustration-02.png", title: "Illustration study 02" },
-  { src: "/projects/illustration-03.png", title: "Illustration study 03" },
-  { src: "/projects/illustration-04.png", title: "Illustration study 04" }
+  { src: "/projects/lum-campaign.webp", title: "LUM Island", category: "Campaign illustration", description: "A playful world built around LUM Mobile, combining a character, cityscape and floating island into one campaign scene." },
+  { src: "/projects/football-portrait.webp", title: "Football portrait", category: "Portrait", description: "A split-color portrait exploring football identity through contrasting team colors." },
+  { src: "/projects/illustrated-scene.webp", title: "Illustrated adventure", category: "Narrative illustration", description: "A character-driven scene with expressive movement and a colorful environment." },
+  { src: "/projects/portrait-study.webp", title: "Portrait study", category: "Portrait", description: "A stylized portrait using bold contours and a warm color palette." },
+  { src: "/projects/figure-study.webp", title: "Figure study", category: "Figure", description: "An expressive figure study focused on gesture and form." },
+  { src: "/projects/color-portrait.webp", title: "Color portrait", category: "Portrait", description: "A portrait study exploring graphic shadows and color contrast." }
 ];
 const offerings = [
   { title: "Web interfaces", category: "Build", description: "Responsive websites and useful interfaces for your ideas or business.", deliverables: ["Responsive page layouts", "Interactive UI components", "Source code and handoff"], process: ["Discuss goals and audience", "Design the page structure", "Build and refine the interface"] },
@@ -21,7 +23,6 @@ const cases = [
   { problem: "Debt information can be scattered across multiple sources.", contribution: "Built a dashboard to organize debts and generate repayment plans.", result: "A unified view of debt and actionable repayment suggestions." },
   { problem: "Flight status information needs a clear search interface.", contribution: "Contributed to search views, data retrieval and accessible UI in a course team.", result: "A working flight search experience." },
   { problem: "Manual prospecting took substantial time.", contribution: "Designed an n8n email outreach pipeline around client requirements.", result: "Approximately 70% less manual prospecting time." },
-  { problem: "Create a cohesive visual identity for a campaign.", contribution: "Developed illustration led art direction and social visuals.", result: "A consistent visual system for digital storytelling." }
 ];
 const views = ["identity", "builds", "toolkit", "studio"] as const;
 type View = typeof views[number];
@@ -123,7 +124,7 @@ export default function Portfolio() {
         <p>Select an illustration to view it at full size.</p>
         <div className="project-grid gallery-images">
           {artworks.map((art, i) => <button className="art-tile" key={art.src} onClick={() => { setArtIndex(i); viewer.current?.showModal(); }}>
-            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span>
+            <img src={art.src} alt="" loading="lazy"/><span>{art.title} <ArrowUpRight size={17}/></span><small>{art.category}</small>
           </button>)}
         </div>
         <dialog ref={viewer} className="art-viewer" aria-label="Illustration viewer" onKeyDown={e => {
@@ -131,9 +132,10 @@ export default function Portfolio() {
         }}>
           <div className="viewer-header"><span>{artIndex + 1} / {artworks.length} · {artworks[artIndex].title}</span><button aria-label="Close viewer" onClick={() => viewer.current?.close()}><X size={20}/></button></div>
           <img src={artworks[artIndex].src} alt={artworks[artIndex].title}/>
+          <p className="art-description">{artworks[artIndex].description}</p>
           <div className="viewer-controls"><button onClick={() => moveArt(-1)}>← Previous</button><button onClick={() => moveArt(1)}>Next →</button></div>
         </dialog>
-        <article className="box project lum"><div className="project-art" aria-hidden="true"><span>LUM</span> / Visual identity</div><div className="project-body"><h3>The LUM Campaign</h3><p>Illustration, campaign art direction and digital storytelling from _theilluminator.</p><a href={site.illustrator}>View work on Instagram <ArrowUpRight size={16}/></a></div></article>
+        <p className="gallery-follow"><a href={site.illustrator}>More from _theilluminator <ArrowUpRight size={16}/></a></p>
       </section>
       <section id="skills" className="section"><p className="kicker">05 / SKILLS</p><h2>Skills &amp; <em>tools.</em></h2>
         <div className="project-grid">{skills.map(s => <article className="box" key={s.title}><h3>{s.title}</h3><div className="tags">{s.items.map(t => <span key={t}>{t}</span>)}</div></article>)}</div>
