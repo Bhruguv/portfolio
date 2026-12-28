@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 @media(max-width:760px){.studio-theme .hero{grid-template-columns:1fr;min-height:0}.studio-theme .hero h1{font-size:clamp(2.5rem,10vw,3.8rem)}}
 
 /* A printed studio catalogue */
-:root .studio-theme,
+:root:not([data-theme=dark]) .studio-theme{
   --bg:#f3eddf;--surface:#faf5e9;--ink:#292820;--muted:#625a4c;
   --line:#c7baa3;--accent:#813d32;--soft:#e8dfcc;
 }
@@ -402,3 +402,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   .studio-theme nav .menu-toggle{display:inline-flex}
   .studio-theme nav .theme-switch{min-height:38px;padding:6px 8px}
 }
+
+:root[data-theme=dark]{color-scheme:dark;background:#18201b}
+:root[data-theme=dark] .studio-theme .actions .primary{color:#18201b}
+:root[data-theme=dark] .studio-theme .hero-artwork{box-shadow:4px 4px 0 var(--line)}
