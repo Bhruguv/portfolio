@@ -111,8 +111,10 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-      <button className="theme-switch" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>
-        {dark ? <Sun size={18}/> : <Moon size={18}/>}<span>{dark ? "Light" : "Dark"}</span>
+      <button className={`theme-switch pull-switch ${dark ? "is-dark" : "is-light"}`} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>
+        <span className="switch-mount" aria-hidden="true">{dark ? <Moon size={17}/> : <Sun size={17}/>}</span>
+        <span className="switch-cord" aria-hidden="true"><i/></span>
+        <span className="switch-label">{dark ? "Dark" : "Light"}</span>
       </button>
     </nav>
     <div id="main-content">

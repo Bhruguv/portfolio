@@ -452,3 +452,42 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 @keyframes tv-fuzz{0%{opacity:1}50%{opacity:.75}100%{opacity:.95}}
 @keyframes tv-roll{from{transform:translateY(-90px)}to{transform:translateY(115px)}}
 @media(prefers-reduced-motion:reduce){.tv-tuning,.tuning-band{animation:none}}
+
+/* A physical pull chain for the light switch */
+.studio-theme nav .pull-switch{
+  position:relative;display:flex;flex-direction:column;gap:0;
+  padding:0 8px;min-height:42px;min-width:44px;
+  background:transparent;border:0;overflow:visible;align-self:center;
+}
+.studio-theme nav .pull-switch:hover{background:transparent}
+.switch-mount{
+  display:grid;place-items:center;width:34px;height:27px;
+  border:1px solid #8d8065;border-radius:5px;
+  background:linear-gradient(#f6e9c8,#b5a27e);color:#493e28;
+  box-shadow:inset 0 1px 1px #fff8,0 2px 2px #382b2533;
+}
+.switch-cord{
+  position:absolute;top:25px;left:50%;width:2px;height:17px;
+  background:repeating-linear-gradient(to bottom,#77684f 0 2px,#c7b899 2px 4px);
+  transform:translateX(-50%);transition:height .2s ease;
+}
+.switch-cord i{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:8px;height:9px;border-radius:3px 3px 5px 5px;
+  background:linear-gradient(90deg,#85704d,#e1c990,#8b714b);
+  border:1px solid #8a7453;
+}
+.switch-label{font:600 .58rem var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
+.pull-switch.is-dark .switch-cord{height:21px}
+.pull-switch.is-dark .switch-mount{background:linear-gradient(#555b4a,#353c32);color:#e7ddba;border-color:#727664;box-shadow:none}
+.pull-switch.is-dark .switch-label{margin-top:20px}
+.pull-switch.is-light .switch-mount{box-shadow:0 0 9px #e5bc6555,inset 0 1px 1px #fff8}
+@media(max-width:760px){
+ .studio-theme nav .pull-switch{padding:0 4px;min-height:42px}
+ .switch-mount{width:30px;height:24px}
+ .switch-cord{top:22px;height:13px}
+ .switch-label{margin-top:13px}
+ .pull-switch.is-dark .switch-cord{height:17px}
+ .pull-switch.is-dark .switch-label{margin-top:17px}
+}
+@media(prefers-reduced-motion:reduce){.switch-cord{transition:none}}
