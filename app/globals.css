@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root{color-scheme:light;--bg:#f5f6ef;--surface:#fff;--ink:#18221b;--muted:#526057;--line:#d4dcd1;--accent:#397300;--soft:#e4edda;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111813;--surface:#19241d;--ink:#eef4e9;--muted:#b6c4b8;--line:#344339;--accent:#a6de69;--soft:#243523}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
@@ -122,7 +123,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 
 /* Exhibition direction: ink, paper and a vivid chartreuse accent. */
 .studio-theme{--display-font:system-ui,-apple-system,sans-serif;--body-font:system-ui,-apple-system,sans-serif}
-:root .studio-theme{
+:root:not([data-theme=dark]) .studio-theme{
   --studio-paper:#f7f6f0;--studio-ink:#18201b;--studio-accent:#365e12;--studio-tint:#e5ebd6;
   --line:#cdd2c5;--surface:#fffefa;--muted:#505a50;
 }
@@ -379,3 +380,13 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --line:#bdc5ab;--accent:#39632b;--soft:#e0e8cf;
 }
 
+
+:root[data-theme=dark] .studio-theme{
+  --bg:#18201b;--ink:#f3f2e8;--muted:#b7c0b4;--surface:#222d25;--line:#39463b;
+  --accent:#c2ed77;--soft:#303d2d;
+}
+
+:root[data-theme=dark] .studio-theme.palette-0{
+  --bg:#18201b;--surface:#222d25;--ink:#f3f2e8;--muted:#b7c0b4;
+  --line:#39463b;--accent:#c2ed77;--soft:#303d2d;
+}

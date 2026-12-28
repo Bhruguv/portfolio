@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { experience, projects, site, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
@@ -41,6 +41,7 @@ const profileFiles = [
 ];
 
 export default function Portfolio() {
+  const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
@@ -76,6 +77,7 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
+      <button aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>{dark ? <Sun size={19}/> : <Moon size={19}/>}</button>
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
