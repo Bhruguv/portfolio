@@ -43,6 +43,20 @@ const profileFiles = [
 export default function Portfolio() {
   const [channel, setChannel] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [tuning, setTuning] = useState(false);
+  const tuneTimer = useRef<number | null>(null);
+  function changeChannel() {
+    if (tuneTimer.current !== null) window.clearTimeout(tuneTimer.current);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) { setChannel(c => (c + 1) % 4); return; }
+    setTuning(true);
+    tuneTimer.current = window.setTimeout(() => {
+      setChannel(c => (c + 1) % 4);
+      setTuning(false);
+      tuneTimer.current = null;
+    }, 650);
+  }
+  useEffect(() => () => { if (tuneTimer.current !== null) window.clearTimeout(tuneTimer.current); }, []);
   const broadcasts = [
     { name: "Bhrugu", src: "/projects/bhrugu-portrait-v2.svg" },
     { name: "LUM Island", src: "/projects/lum-clean.webp" },
@@ -58,7 +72,7 @@ export default function Portfolio() {
   }, []);
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setChannel(c => (c + 1) % 4), 5000);
+    const timer = window.setInterval(changeChannel, 5000);
     return () => window.clearInterval(timer);
   }, [playing]);
   const [dark, setDark] = useState(false);
@@ -141,6 +155,12 @@ export default function Portfolio() {
                   visibility={channel === index ? "visible" : "hidden"}
                   style={{imageRendering:index === 0 ? "pixelated" : "auto"}}/>
               ))}
+              {tuning && <g className="tv-tuning" pointerEvents="none">
+                <rect x="43" y="65" width="303" height="199" fill="#28342c"/>
+                {Array.from({length:50},(_,i) => <path key={i} d={`M43 ${66+i*4}h303`} stroke={i%3 === 0 ? "#dbe3cb" : "#82957e"} strokeWidth={i%4 === 0 ? 2 : 1} opacity={.25+(i%5)*.13}/>)}
+                <rect className="tuning-band" x="43" y="145" width="303" height="9" fill="#e6ecd8" opacity=".7"/>
+                <text x="194" y="169" textAnchor="middle" fill="#e6ecd8" fontFamily="monospace" fontSize="11">TUNING...</text>
+              </g>}
               <rect x="43" y="65" width="303" height="199" fill="url(#scanlines)" pointerEvents="none"/>
               <path d="M48 82q28-15 79-13" stroke="#e2efd1" strokeWidth="3" opacity=".18" fill="none"/>
               <text x="53" y="251" fontFamily="monospace" fontSize="9" fill="#d0dfb6">{`CH 0${channel + 1}`}</text>
@@ -148,7 +168,7 @@ export default function Portfolio() {
           </svg>
           <div className="artwork-bottom"><div><small>STUDIO BROADCAST</small><strong>{`Channel 0${channel + 1} / ${broadcasts[channel].name}`}</strong></div>
             <div className="broadcast-controls">
-              <button type="button" onClick={() => setChannel(c => (c + 1) % broadcasts.length)} aria-label="Next TV channel">Next →</button>
+              <button type="button" onClick={changeChannel} disabled={tuning} aria-label="Next TV channel">Next →</button>
               <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
             </div>
           </div>

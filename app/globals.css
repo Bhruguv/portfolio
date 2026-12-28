@@ -445,3 +445,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .studio-theme .hero-artwork{padding:10px}
 }
 @media(max-width:600px){.studio-theme .hero-studio{max-width:290px}.broadcast-controls button{padding:4px 6px;min-height:32px}}
+
+/* Brief analogue tuning burst */
+.tv-tuning{animation:tv-fuzz .12s steps(2,end) infinite}
+.tuning-band{animation:tv-roll .3s linear infinite}
+@keyframes tv-fuzz{0%{opacity:1}50%{opacity:.75}100%{opacity:.95}}
+@keyframes tv-roll{from{transform:translateY(-90px)}to{transform:translateY(115px)}}
+@media(prefers-reduced-motion:reduce){.tv-tuning,.tuning-band{animation:none}}
