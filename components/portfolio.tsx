@@ -76,6 +76,17 @@ export default function Portfolio() {
     return () => window.clearInterval(timer);
   }, [playing]);
   const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const savedDark = window.localStorage.getItem("portfolio-mode") === "dark";
+    document.documentElement.dataset.theme = savedDark ? "dark" : "light";
+    setDark(savedDark);
+  }, []);
+  function toggleMode() {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    window.localStorage.setItem("portfolio-mode", next ? "dark" : "light");
+    setDark(next);
+  }
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
@@ -111,7 +122,7 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-      <button className={`theme-switch pull-switch ${dark ? "is-dark" : "is-light"}`} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>
+      <button className={`theme-switch pull-switch ${dark ? "is-dark" : "is-light"}`} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={toggleMode}>
         <span className="switch-mount" aria-hidden="true">{dark ? <Moon size={17}/> : <Sun size={17}/>}</span>
         <span className="switch-cord" aria-hidden="true"><i/></span>
         <span className="switch-label">{dark ? "Dark" : "Light"}</span>
