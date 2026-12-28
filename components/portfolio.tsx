@@ -82,7 +82,7 @@ export default function Portfolio() {
       if (disposed) return;
       const lights = createLightSwitch({
         mode: "class", darkAttribute: "data-theme", start: "remember",
-        side: "right", offset: 52, length: 90, color: "#a89a70",
+        side: "right", offset: 84, length: 90, color: "#a89a70",
         sound: true, flicker: true
       });
       destroy = () => lights.destroy();
