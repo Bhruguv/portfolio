@@ -406,3 +406,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 :root[data-theme=dark]{color-scheme:dark;background:#18201b}
 :root[data-theme=dark] .studio-theme .actions .primary{color:#18201b}
 :root[data-theme=dark] .studio-theme .hero-artwork{box-shadow:4px 4px 0 var(--line)}
+
+.tv-plate{display:block;width:100%;height:auto;background:var(--soft);border:1px solid var(--line)}
+.studio-theme .hero-artwork{overflow:hidden}
+@media(max-width:600px){
+ .studio-theme .hero-studio{display:block;max-width:290px;width:100%;margin:auto}
+ .studio-theme .tv-plate{max-height:190px}
+}

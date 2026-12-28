@@ -95,35 +95,41 @@ export default function Portfolio() {
         <div className="hero-studio">
         <div className="hero-artwork">
           <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><span>GREEN INK</span></div>
-          <svg className="computer-plate" viewBox="0 0 420 300" role="img" aria-label="Vintage desktop computer technical illustration">
+          <svg className="tv-plate" viewBox="0 0 440 300" role="img" aria-label="Vintage television with a pixel portrait placeholder">
             <defs>
-              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" strokeWidth=".55" opacity=".32"/></pattern>
-              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="currentColor" strokeWidth=".7" opacity=".65"/></pattern>
+              <linearGradient id="wood" x2="0" y2="1"><stop stopColor="#a66b3f"/><stop offset="1" stopColor="#624128"/></linearGradient>
+              <radialGradient id="glass"><stop stopColor="#749278"/><stop offset="1" stopColor="#273d32"/></radialGradient>
+              <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#101b15" opacity=".25"/></pattern>
             </defs>
-            <rect width="420" height="300" fill="url(#grid)"/>
-            <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="var(--surface)">
-              <path d="M99 211L264 190 329 216 164 244Z" fill="url(#hatch)"/>
-              <path d="M113 180L267 159 301 176 148 200Z"/>
-              <path d="M113 180V208L148 224V200Z" fill="url(#hatch)"/>
-              <path d="M148 200L301 176V202L148 224Z"/>
-              <path d="M126 67L247 48 284 69 161 91Z"/>
-              <path d="M126 67L161 91V178L126 160Z" fill="url(#hatch)"/>
-              <path d="M161 91L284 69V154L161 178Z"/>
-              <path d="M173 99L269 82V137L173 156Z" fill="url(#hatch)"/>
-              <path d="M180 104L263 89V130L180 147Z" fill="var(--soft)"/>
-              <path d="M133 82L152 95M133 89L152 102M133 96L152 109M133 103L152 116M133 110L152 123"/>
-              <path d="M231 155L269 148M231 159L269 152"/>
-              <path d="M171 211L215 204M171 216L215 209"/>
-              <circle cx="281" cy="190" r="3"/>
-              <path d="M121 236L261 215 306 236 164 263Z"/>
-              <path d="M121 236V243L164 271V263L306 243V236L164 263Z" fill="url(#hatch)"/>
-              {Array.from({length:4},(_,r) => <path key={r} d={`M${135+r*8} ${237+r*5} l${121-r*2} -19`} fill="none" strokeWidth="1.5"/>)}
-              {Array.from({length:12},(_,c) => <path key={c} d={`M${137+c*10} ${236-c*1.5} l23 13`} fill="none" strokeWidth="1.2"/>)}
+            <g stroke="#503723" strokeWidth="3" strokeLinejoin="round">
+              <path d="M164 60L135 19M185 60L222 13" fill="none"/><circle cx="135" cy="19" r="4" fill="#886440"/><circle cx="222" cy="13" r="4" fill="#886440"/>
+              <path d="M143 66Q149 51 176 51Q201 51 208 66" fill="#715031"/>
+              <path d="M55 64Q48 64 46 78L46 240Q46 250 58 251H379Q393 251 393 239V79Q393 64 379 64Z" fill="url(#wood)"/>
+              <path d="M57 76H321V238H57Z" fill="#c19a6a"/>
+              <rect x="65" y="82" width="248" height="148" rx="25" fill="#30362c"/>
+              <rect x="73" y="89" width="232" height="134" rx="21" fill="url(#glass)" stroke="#202a22"/>
+              <rect x="328" y="77" width="53" height="160" rx="4" fill="#a57548"/>
+              <circle cx="354" cy="102" r="15" fill="#d0b488"/><path d="M354 91V111" stroke="#624128"/>
+              <circle cx="354" cy="137" r="12" fill="#d0b488"/><path d="M354 129L350 145"/>
+              <rect x="336" y="158" width="36" height="67" rx="3" fill="#4f3929"/>
+              {Array.from({length:10},(_,i)=><path key={i} d={`M340 ${163+i*6}h28`} stroke="#ad8558" strokeWidth="2"/>)}
+              <path d="M73 252l-4 13h34l4-13M330 252l4 13h34l-4-13" fill="#624128"/>
             </g>
-            <g stroke="currentColor" fill="none" strokeWidth="1"><path d="M190 115l9 5-9 7m15-5 22-4"/><path d="M77 62h35m-17-17v35M317 162h35m-17-17v35" strokeDasharray="3 3"/><path d="M70 193h31l20-25M290 57l22-19h39"/></g>
-            <g fill="currentColor" fontFamily="monospace" fontSize="9"><text x="42" y="188">BASE</text><text x="311" y="32">CRT UNIT</text><text x="18" y="284">PLATE 001</text></g>
+            <g shapeRendering="crispEdges" transform="translate(133 96) scale(3)">
+              <path d="M7 39v-5h5v-4h20v4h5v5Z" fill="#22372d"/>
+              <path d="M15 28h14v7H15Z" fill="#bf865a"/>
+              <path d="M11 12h22v14h-3v5h-5v3h-8v-3h-4v-5h-2Z" fill="#d6a477"/>
+              <path d="M10 17V8h3V5h5V3h11v2h4v4h2v10h-3v-6h-4v-3h-8v3h-5v6Z" fill="#263027"/>
+              <path d="M14 18h6v2h-6zm10 0h6v2h-6z" fill="#493c2c"/>
+              <path d="M19 26h8v2h-8z" fill="#86563e"/>
+              <path d="M10 36h5v3h-5zm19-2h4v5h-4z" fill="#69816a"/>
+            </g>
+            <rect x="74" y="90" width="230" height="132" rx="20" fill="url(#scanlines)" pointerEvents="none"/>
+            <path d="M85 105q30-14 64-10" stroke="#e2efd1" strokeWidth="3" opacity=".2" fill="none"/>
+            <text x="84" y="211" fontFamily="monospace" fontSize="8" fill="#b9d4a7">CH 01</text>
+            <circle cx="299" cy="244" r="2.5" fill="#b6dd80"/>
           </svg>
-          <div className="artwork-bottom"><div><small>STUDIO SKETCH</small><strong>Desktop, no. 01</strong></div></div>
+          <div className="artwork-bottom"><div><small>STUDIO BROADCAST</small><strong>Channel 01 / Bhrugu</strong></div></div>
         </div>
         </div>
       </section>
