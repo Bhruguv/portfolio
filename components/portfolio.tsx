@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
 import { experience, projects, site, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
@@ -41,13 +41,11 @@ const profileFiles = [
 ];
 
 export default function Portfolio() {
-  const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
   const [skill, setSkill] = useState(0);
   const [artIndex, setArtIndex] = useState(0);
-  const [scene, setScene] = useState(0);
   const [showBrand, setShowBrand] = useState(false);
   const heroTitle = useRef<HTMLHeadingElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -70,7 +68,7 @@ export default function Portfolio() {
     setArtIndex(i => (i + direction + artworks.length) % artworks.length);
   }
   const selected = offerings[Math.max(0, service)];
-  return <main className={`site studio-theme palette-${scene}`}>
+  return <main className="site studio-theme palette-0">
     <a className="skip" href="#main-content">Skip to content</a>
     <nav ref={navigation} aria-label="Main navigation">
       <a className={`brand ${showBrand ? "brand-visible" : "brand-hidden"}`} href="#home" tabIndex={showBrand ? 0 : -1} aria-hidden={!showBrand} onClick={() => setMenu(false)}>Bhrugu Varia<span>_</span></a>
@@ -78,7 +76,6 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-      <button aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button>
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
@@ -93,7 +90,7 @@ export default function Portfolio() {
         </div>
         <div className="hero-studio">
         <div className="hero-artwork">
-          <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><button type="button" onClick={() => setScene((scene + 1) % 3)}>Ink 0{scene + 1} ↻</button></div>
+          <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><span>GREEN INK</span></div>
           <svg className="computer-plate" viewBox="0 0 420 300" role="img" aria-label="Vintage desktop computer technical illustration">
             <defs>
               <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" strokeWidth=".55" opacity=".32"/></pattern>
