@@ -376,6 +376,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 }
 
 /* Default green ink edition */
+ :root:not([data-theme=dark]) .studio-theme.palette-0{
   --bg:#f1f2e5;--surface:#f9f8ed;--ink:#202a20;--muted:#52604d;
   --line:#bdc5ab;--accent:#39632b;--soft:#e0e8cf;
 }
