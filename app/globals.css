@@ -390,3 +390,15 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --bg:#18201b;--surface:#222d25;--ink:#f3f2e8;--muted:#b7c0b4;
   --line:#39463b;--accent:#c2ed77;--soft:#303d2d;
 }
+
+/* Visible mode control in the navigation */
+.studio-theme nav .theme-switch{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  border:1px solid var(--accent);background:var(--soft);color:var(--ink);
+  border-radius:4px;padding:7px 11px;min-height:40px;font:600 .8rem var(--body-font,system-ui);
+}
+.studio-theme nav .menu-toggle{display:none}
+@media(max-width:760px){
+  .studio-theme nav .menu-toggle{display:inline-flex}
+  .studio-theme nav .theme-switch{min-height:38px;padding:6px 8px}
+}

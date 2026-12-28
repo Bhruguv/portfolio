@@ -77,7 +77,9 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-      <button aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>{dark ? <Sun size={19}/> : <Moon size={19}/>}</button>
+      <button className="theme-switch" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={() => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); }}>
+        {dark ? <Sun size={18}/> : <Moon size={18}/>}<span>{dark ? "Light" : "Dark"}</span>
+      </button>
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
