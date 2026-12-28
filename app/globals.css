@@ -84,8 +84,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 @media(max-width:760px){.services-layout{grid-template-columns:1fr}.service-options{grid-template-columns:1fr 1fr}.service-options button{padding:10px;overflow-wrap:anywhere}}
 .hero-studio{display:grid;gap:16px;min-width:0}
 .studio-scene{--scene-floor:#dce8ce;--scene-screen:#d1e9b7;--scene-pop:#94c85d;position:relative;background:var(--scene-floor);border:1px solid var(--line);border-radius:18px;color:#526057;overflow:hidden}
-.scene-1{--scene-floor:#e8d8ed;--scene-screen:#ead1f5;--scene-pop:#bc81d1}
-.scene-2{--scene-floor:#f4dfc4;--scene-screen:#ffe6bd;--scene-pop:#ee936d}
 .studio-scene svg{display:block;width:100%;max-height:300px}
 .scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 10px;font:600 .7rem var(--mono)}
 .scene-caption button{min-height:40px;border:1px solid #879782;border-radius:8px;padding:6px 10px;background:#ffffff80;color:#25332c;font:600 .75rem var(--mono)}
@@ -96,8 +94,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --studio-tint:#e4edda;--studio-secondary:#f2ca82;
   background:var(--bg);min-height:100vh;
 }
-.studio-theme.palette-1{--studio-paper:#f8f1fa;--studio-ink:#31223a;--studio-accent:#754398;--studio-tint:#eadcf1;--studio-secondary:#efb3d3}
-.studio-theme.palette-2{--studio-paper:#fff4e5;--studio-ink:#352719;--studio-accent:#9b4b20;--studio-tint:#f5dfc4;--studio-secondary:#e99c79}
 :root .studio-theme{--bg:var(--studio-paper);--ink:var(--studio-ink);--accent:var(--studio-accent);--soft:var(--studio-tint)}
 .studio-theme nav{border-bottom:2px solid var(--line)}
 .studio-theme .hero{position:relative}
@@ -152,8 +148,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 
 .studio-scene[hidden]{display:none}
 
-.studio-theme.palette-1{--accent:#e3b9fa;--soft:#3c3043;--bg:#211b26;--surface:#302637;--line:#4b3a53;--ink:#f5edf8;--muted:#c9bacc}
-.studio-theme.palette-2{--accent:#ffc48e;--soft:#453526;--bg:#281f19;--surface:#382b21;--line:#524131;--ink:#fff1e2;--muted:#cfbca9}
 .studio-theme nav{background:var(--bg)}
 .studio-theme .hero .intro{color:var(--muted);max-width:46ch}
 .studio-theme .hero h1 em{color:var(--accent)}
@@ -169,8 +163,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 
 .artwork-top button{background:transparent;color:inherit;border:1px solid #59664f;border-radius:20px;padding:6px 10px;font:inherit;min-height:36px}
 
-:root .studio-theme.palette-1{--bg:#f8f1fa;--ink:#31223a;--accent:#754398;--soft:#eadcf1;--surface:#fffaff;--line:#ddcde4;--muted:#64546b}
-:root .studio-theme.palette-2{--bg:#fff4e5;--ink:#352719;--accent:#9b4b20;--soft:#f5dfc4;--surface:#fff9f0;--line:#e5cdb1;--muted:#70543c}
 .studio-theme .hero{grid-template-columns:1fr 1fr;min-height: min(650px,75vh)}
 .studio-theme .hero-artwork img{height:auto;aspect-ratio:1.2;object-fit:contain}
 .studio-theme #about .explorer{max-width:620px;margin:24px 0}
@@ -179,8 +171,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 
 /* A printed studio catalogue */
 :root .studio-theme,
-:root .studio-theme.palette-1,
-:root .studio-theme.palette-2{
   --bg:#f3eddf;--surface:#faf5e9;--ink:#292820;--muted:#625a4c;
   --line:#c7baa3;--accent:#813d32;--soft:#e8dfcc;
 }
@@ -215,8 +205,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 .studio-theme .section:not(.hero){border-top:3px double var(--line)}
 .studio-theme .terminal{border-radius:2px;background:#272a23;border-color:#514e40}
 .studio-theme .project-art{background:var(--soft);color:var(--ink)}
-.studio-theme.palette-1{--accent:#38566b;--soft:#dbe1df}
-.studio-theme.palette-2{--accent:#72552c;--soft:#eadbbd}
 @media(max-width:760px){
  .studio-theme .hero{gap:26px;padding-block:30px}
  .studio-theme .hero h1{font-size:clamp(4.5rem,20vw,7rem);margin:18px 0}
@@ -387,7 +375,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 }
 
 /* Default green ink edition */
-:root .studio-theme.palette-0{
   --bg:#f1f2e5;--surface:#f9f8ed;--ink:#202a20;--muted:#52604d;
   --line:#bdc5ab;--accent:#39632b;--soft:#e0e8cf;
 }
