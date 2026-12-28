@@ -510,3 +510,19 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --bg:#18251b;--surface:#223326;--ink:#eff2e2;--muted:#b3c4ad;
   --line:#3c523c;--accent:#acd48c;--soft:#30452e;
 }
+
+/* Fine hanging string */
+.pull-switch .switch-mount{display:none}
+.pull-switch .switch-cord{
+  top:0;width:1px;height:calc(var(--cord) + var(--pull));
+  border-radius:0;background:linear-gradient(to right,#6c624b,#aa9b74);
+}
+.pull-switch .switch-cord i{
+  width:7px;height:12px;bottom:-9px;border-radius:3px 3px 5px 5px;
+  border:1px solid #746449;background:linear-gradient(90deg,#786647,#c4af7b,#776446);
+  box-shadow:1px 1px 2px #30271933;
+}
+.pull-switch:hover .switch-cord i,.pull-switch:focus-visible .switch-cord i{
+  box-shadow:0 0 0 3px #9aa97955;
+}
+@media(max-width:760px){.pull-switch .switch-cord i{width:7px;height:11px}}
