@@ -135,7 +135,12 @@ export default function Portfolio() {
               <path d="M51 285l-4 11h36l4-11M352 285l4 11h36l-4-11" fill="#624128"/>
             </g>
             <g clipPath="url(#screen-clip)">
-              <image href={broadcasts[channel].src} x="43" y="65" width="303" height="199" preserveAspectRatio={channel === 0 ? "none" : "xMidYMid meet"} style={{imageRendering:channel === 0 ? "pixelated" : "auto"}}/>
+              {broadcasts.map((broadcast, index) => (
+                <image key={broadcast.src} href={broadcast.src} x="43" y="65" width="303" height="199"
+                  preserveAspectRatio={index === 0 ? "none" : "xMidYMid meet"}
+                  visibility={channel === index ? "visible" : "hidden"}
+                  style={{imageRendering:index === 0 ? "pixelated" : "auto"}}/>
+              ))}
               <rect x="43" y="65" width="303" height="199" fill="url(#scanlines)" pointerEvents="none"/>
               <path d="M48 82q28-15 79-13" stroke="#e2efd1" strokeWidth="3" opacity=".18" fill="none"/>
               <text x="53" y="251" fontFamily="monospace" fontSize="9" fill="#d0dfb6">{`CH 0${channel + 1}`}</text>
