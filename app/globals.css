@@ -501,3 +501,31 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --bg:#18251b;--surface:#223326;--ink:#eff2e2;--muted:#b3c4ad;
   --line:#3c523c;--accent:#acd48c;--soft:#30452e;
 }
+
+/* Hanging cord at the right edge of the masthead */
+.studio-theme nav{overflow:visible}
+.studio-theme nav .pull-switch{
+  align-self:flex-start;position:relative;width:36px;min-width:36px;height:94px;
+  padding:0;margin:0 8px -62px 4px;justify-content:flex-start;touch-action:none;
+  background:transparent;border:0;z-index:12;
+}
+.pull-switch .switch-mount{
+  width:23px;height:23px;border-radius:50%;border:2px solid #85785c;
+  background:#c6b694;color:#50452f;box-shadow:inset 0 1px 2px #fff9,0 2px 3px #332a2b44;
+}
+.pull-switch .switch-cord{
+  top:21px;width:3px;transform:translateX(-50%);
+  background:repeating-linear-gradient(135deg,#736348 0 2px,#d4c39a 2px 4px);
+  border-radius:2px;transition:none;
+}
+.pull-switch .switch-cord i{
+  width:11px;height:17px;bottom:-12px;border-radius:4px 4px 7px 7px;
+  background:linear-gradient(90deg,#69563c,#d1b883 48%,#8b724d);
+  border:1px solid #705b3d;box-shadow:1px 2px 2px #30271944;
+}
+.pull-switch:hover .switch-cord i,.pull-switch:focus-visible .switch-cord i{box-shadow:0 0 0 3px #9aa97966}
+.pull-switch.is-dark .switch-mount{background:#535c4b;color:#e0dfbf;border-color:#777c68}
+@media(max-width:760px){
+ .studio-theme nav .pull-switch{height:78px;margin-bottom:-50px;min-height:78px}
+ .pull-switch .switch-cord{height:45px!important}
+}
