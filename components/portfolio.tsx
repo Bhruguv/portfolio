@@ -76,7 +76,7 @@ export default function Portfolio() {
     return () => window.clearInterval(timer);
   }, [playing]);
   const [dark, setDark] = useState(false);
-  const [pull, setPull] = useState(0);
+  const switchRef = useRef<HTMLButtonElement>(null);
   const pullStart = useRef<number | null>(null);
   const dragged = useRef(false);
   useEffect(() => {
@@ -126,13 +126,14 @@ export default function Portfolio() {
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
       <button className={`theme-switch pull-switch ${dark ? "is-dark" : "is-light"}`} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}
-        onPointerDown={e => { pullStart.current = e.clientY; dragged.current = false; e.currentTarget.setPointerCapture(e.pointerId); }}
-        onPointerMove={e => { if (pullStart.current !== null) { const distance = Math.max(0, Math.min(32, e.clientY - pullStart.current)); setPull(distance); if (distance > 8) dragged.current = true; } }}
-        onPointerUp={() => { if (dragged.current && pull > 12) toggleMode(); pullStart.current = null; setPull(0); }}
-        onPointerCancel={() => { pullStart.current = null; setPull(0); }}
-        onClick={() => { if (!dragged.current) toggleMode(); dragged.current = false; }}>
+        ref={switchRef}
+        onPointerDown={e => { pullStart.current = e.clientY; dragged.current = false; e.currentTarget.classList.add("is-pulling"); e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerMove={e => { if (pullStart.current !== null) { const distance = Math.max(0, Math.min(38, e.clientY - pullStart.current)); e.currentTarget.style.setProperty("--pull", distance + "px"); if (distance > 8) dragged.current = true; } }}
+        onPointerUp={e => { const distance = pullStart.current === null ? 0 : e.clientY - pullStart.current; if (distance > 12) toggleMode(); e.currentTarget.classList.remove("is-pulling"); e.currentTarget.style.setProperty("--pull", "0px"); pullStart.current = null; }}
+        onPointerCancel={e => { pullStart.current = null; dragged.current = true; e.currentTarget.classList.remove("is-pulling"); e.currentTarget.style.setProperty("--pull", "0px"); }}
+        onClick={e => { if (e.detail === 0 || !dragged.current) toggleMode(); dragged.current = false; }}>
         <span className="switch-mount" aria-hidden="true">{dark ? <Moon size={15}/> : <Sun size={15}/>}</span>
-        <span className="switch-cord" aria-hidden="true" style={{height: 60 + pull}}><i/></span>
+        <span className="switch-cord" aria-hidden="true"><i/></span>
       </button>
     </nav>
     <div id="main-content">

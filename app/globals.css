@@ -453,46 +453,55 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 @keyframes tv-roll{from{transform:translateY(-90px)}to{transform:translateY(115px)}}
 @media(prefers-reduced-motion:reduce){.tv-tuning,.tuning-band{animation:none}}
 
-/* A physical pull chain for the light switch */
+/* Hanging light cord */
 .studio-theme nav .pull-switch{
-  position:relative;display:flex;flex-direction:column;gap:0;
-  padding:0 8px;min-height:42px;min-width:44px;
-  background:transparent;border:0;overflow:visible;align-self:center;
+  --pull:0px;--cord:62px;
+  position:relative;display:block;align-self:flex-start;flex:0 0 38px;
+  width:38px;min-width:38px;height:calc(var(--cord) + 40px);
+  min-height:0;margin:0 5px calc(-1 * (var(--cord) + 10px)) 0;
+  padding:0;border:0;background:transparent;overflow:visible;z-index:12;
+  touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
 }
-.studio-theme nav .pull-switch:hover{background:transparent}
-.switch-mount{
-  display:grid;place-items:center;width:34px;height:27px;
-  border:1px solid #8d8065;border-radius:5px;
-  background:linear-gradient(#f6e9c8,#b5a27e);color:#493e28;
-  box-shadow:inset 0 1px 1px #fff8,0 2px 2px #382b2533;
+.studio-theme nav .pull-switch:hover,.studio-theme nav .pull-switch:active{background:transparent}
+.pull-switch .switch-mount{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  display:grid;place-items:center;width:24px;height:18px;border-radius:4px;
+  border:1px solid #918467;background:linear-gradient(#dfd0a8,#a99772);
+  color:#514831;box-shadow:inset 0 1px 1px #fff8,0 2px 3px #30271933;
 }
-.switch-cord{
-  position:absolute;top:25px;left:50%;width:2px;height:17px;
-  background:repeating-linear-gradient(to bottom,#77684f 0 2px,#c7b899 2px 4px);
-  transform:translateX(-50%);transition:height .2s ease;
+.pull-switch .switch-cord{
+  position:absolute;top:16px;left:50%;width:3px;
+  height:calc(var(--cord) + var(--pull));transform:translateX(-50%);
+  background:repeating-linear-gradient(135deg,#756449 0 2px,#d4c39a 2px 4px);
+  border-radius:3px;transform-origin:top center;
+  animation:cord-sway 4s ease-in-out infinite;
+  transition:height .45s cubic-bezier(.2,.8,.25,1);
+  will-change:height,transform;pointer-events:none;
 }
-.switch-cord i{
-  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
-  width:8px;height:9px;border-radius:3px 3px 5px 5px;
-  background:linear-gradient(90deg,#85704d,#e1c990,#8b714b);
-  border:1px solid #8a7453;
+.pull-switch .switch-cord i{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  width:12px;height:19px;border-radius:4px 4px 8px 8px;
+  background:linear-gradient(90deg,#69563c,#d1b883 48%,#8b724d);
+  border:1px solid #705b3d;box-shadow:1px 2px 3px #30271944;
+  transition:box-shadow .2s ease;
 }
-.switch-label{font:600 .58rem var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-top:16px;color:var(--muted)}
-.pull-switch.is-dark .switch-cord{height:21px}
-.pull-switch.is-dark .switch-mount{background:linear-gradient(#555b4a,#353c32);color:#e7ddba;border-color:#727664;box-shadow:none}
-.pull-switch.is-dark .switch-label{margin-top:20px}
-.pull-switch.is-light .switch-mount{box-shadow:0 0 9px #e5bc6555,inset 0 1px 1px #fff8}
+.pull-switch:hover .switch-cord i,.pull-switch:focus-visible .switch-cord i{box-shadow:0 0 0 3px #9aa97966}
+.pull-switch.is-pulling{cursor:grabbing}
+.pull-switch.is-pulling .switch-cord{animation:none;transition:none;transform:translateX(-50%)}
+.pull-switch.is-dark .switch-mount{background:linear-gradient(#626b55,#414a3b);color:#e0dfbf;border-color:#777c68}
+@keyframes cord-sway{
+  0%,100%{transform:translateX(-50%) rotate(0deg)}
+  25%{transform:translateX(-50%) rotate(2deg)}
+  75%{transform:translateX(-50%) rotate(-2deg)}
+}
 @media(max-width:760px){
- .studio-theme nav .pull-switch{padding:0 4px;min-height:42px}
- .switch-mount{width:30px;height:24px}
- .switch-cord{top:22px;height:13px}
- .switch-label{margin-top:13px}
- .pull-switch.is-dark .switch-cord{height:17px}
- .pull-switch.is-dark .switch-label{margin-top:17px}
+ .studio-theme nav .pull-switch{--cord:42px;height:70px;margin-bottom:-36px;flex-basis:34px;width:34px;min-width:34px}
+ .pull-switch .switch-cord i{width:11px;height:16px}
 }
-@media(prefers-reduced-motion:reduce){.switch-cord{transition:none}}
-
-/* Both modes retain the same forest green ink palette. */
+@media(prefers-reduced-motion:reduce){
+ .pull-switch .switch-cord{animation:none;transition:none}
+}
+/* Both modes retain the forest green palette. */
 :root:not([data-theme=dark]) .studio-theme.palette-0{
   --bg:#f1f2e5;--surface:#f9f8ed;--ink:#202a20;--muted:#52604d;
   --line:#bdc5ab;--accent:#39632b;--soft:#e0e8cf;
@@ -500,32 +509,4 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
 :root[data-theme=dark] .studio-theme.palette-0{
   --bg:#18251b;--surface:#223326;--ink:#eff2e2;--muted:#b3c4ad;
   --line:#3c523c;--accent:#acd48c;--soft:#30452e;
-}
-
-/* Hanging cord at the right edge of the masthead */
-.studio-theme nav{overflow:visible}
-.studio-theme nav .pull-switch{
-  align-self:flex-start;position:relative;width:36px;min-width:36px;height:94px;
-  padding:0;margin:0 8px -62px 4px;justify-content:flex-start;touch-action:none;
-  background:transparent;border:0;z-index:12;
-}
-.pull-switch .switch-mount{
-  width:23px;height:23px;border-radius:50%;border:2px solid #85785c;
-  background:#c6b694;color:#50452f;box-shadow:inset 0 1px 2px #fff9,0 2px 3px #332a2b44;
-}
-.pull-switch .switch-cord{
-  top:21px;width:3px;transform:translateX(-50%);
-  background:repeating-linear-gradient(135deg,#736348 0 2px,#d4c39a 2px 4px);
-  border-radius:2px;transition:none;
-}
-.pull-switch .switch-cord i{
-  width:11px;height:17px;bottom:-12px;border-radius:4px 4px 7px 7px;
-  background:linear-gradient(90deg,#69563c,#d1b883 48%,#8b724d);
-  border:1px solid #705b3d;box-shadow:1px 2px 2px #30271944;
-}
-.pull-switch:hover .switch-cord i,.pull-switch:focus-visible .switch-cord i{box-shadow:0 0 0 3px #9aa97966}
-.pull-switch.is-dark .switch-mount{background:#535c4b;color:#e0dfbf;border-color:#777c68}
-@media(max-width:760px){
- .studio-theme nav .pull-switch{height:78px;margin-bottom:-50px;min-height:78px}
- .pull-switch .switch-cord{height:45px!important}
 }
