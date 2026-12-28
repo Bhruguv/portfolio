@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 64" shape-rendering="crispEdges">
+<defs>
+ <pattern id="bg" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h8v1H0zm0 0h1v8H0z" fill="#42664e"/></pattern>
+ <pattern id="plaid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12v12H0z" fill="#a6b4ac"/><path d="M2 0h3v12H2zM0 3h12v3H0z" fill="#667c83"/><path d="M7 0h2v12H7zM0 8h12v2H0z" fill="#946568"/><path d="M10 0h1v12h-1zM0 11h12v1H0z" fill="#d4c9b1"/></pattern>
+</defs>
+<!-- Broadcast backdrop -->
+<path fill="#345841" d="M0 0h100v64H0z"/><path fill="url(#bg)" d="M0 0h100v64H0z"/>
+<path fill="#537b59" d="M0 48h12v-4h9v-5h12v-5h12v-4h13v-3h12v-4h13v-4h17v-3h0v9H84v4H70v4H57v4H44v4H31v5H19v4H0z"/>
+<path fill="#779364" d="M0 54h15v-3h14v-4h13v-3h14v-4h13v-4h14v-4h17v3H84v5H70v4H56v4H43v4H30v4H0z"/>
+<!-- Silhouette and jacket -->
+<path fill="#202c2b" d="M17 64v-7h3v-5h5v-4h7v-3h8v-4h19v4h8v3h7v4h5v5h3v7z"/>
+<path fill="url(#plaid)" d="M19 64v-7h4v-4h5v-4h7v-3h7v-2h16v2h8v3h7v4h4v5h3v6z"/>
+<path fill="#34464a" d="M37 46h7v-3h13v3h7v5h-3v5h-3v8H42v-8h-3v-5h-2z"/>
+<path fill="#182b30" d="M43 47h13v3h4v4h-3v10H44V54h-3v-4h2z"/>
+<path fill="#c5c6ae" d="M34 48h5v-3h4v4h-3v5h3v5h-4v-4h-3v-4h-2zm25-3h4v3h4v4h-4v5h-4v4h-3v-5h3v-5h-2v-3h2z"/>
+<!-- Neck -->
+<path fill="#754f3c" d="M42 35h16v10h2v3h-4v3h-9v-2h-5z"/>
+<path fill="#ad7656" d="M44 37h12v8h2v2h-4v2h-7v-3h-3z"/>
+<path fill="#d3946c" d="M48 40h7v5h-7z"/>
+<!-- Ears -->
+<path fill="#84513d" d="M32 23h4v-2h4v11h-4v-3h-3v-3h-1zm27 0h5v-2h3v3h1v5h-2v3h-5z"/>
+<path fill="#c38560" d="M34 23h3v6h-2v-3h-1zm29 1h3v4h-2v3h-2z"/>
+<!-- Face planes -->
+<path fill="#553d31" d="M36 15h26v4h2v13h-2v5h-3v4h-4v3h-9v-2h-4v-3h-3v-5h-2v-7h-1z"/>
+<path fill="#bd805a" d="M37 16h24v4h2v11h-2v5h-3v4h-4v3h-7v-2h-4v-3h-3v-5h-2v-8h-1z"/>
+<path fill="#d79a70" d="M41 19h17v3h3v8h-2v5h-4v4h-8v-2h-4v-4h-3v-8h1z"/>
+<path fill="#e7ac80" d="M44 20h11v3h-5v4h-7v-4h1zm9 9h6v4h-3v2h-5v-3h2z"/>
+<path fill="#a96a4d" d="M38 26h3v6h3v4h4v3h7v2h-9v-2h-4v-4h-3zm12 0h3v5h2v2h-6v-2h1z"/>
+<path fill="#efb086" d="M51 27h2v4h-2z"/>
+<!-- Brows and eyes -->
+<path fill="#49382d" d="M40 24h3v-1h5v2h-5v1h-3zm14-2h5v1h2v2h-4v-1h-3z"/>
+<path fill="#e1b18b" d="M41 27h7v2h-7zm13-1h6v2h-6z"/>
+<path fill="#302d28" d="M41 26h5v1h2v2h-2v-1h-4v1h-1zm13 0h5v-1h1v3h-6z"/>
+<path fill="#161e22" d="M44 27h2v2h-2zm12-1h2v2h-2z"/>
+<path fill="#e8c6a0" d="M44 27h1v1h-1zm12-1h1v1h-1z"/>
+<!-- Mouth and chin -->
+<path fill="#93573e" d="M46 35h3v-1h4v1h4v1h-3v2h-5v-1h-3z"/>
+<path fill="#583d32" d="M47 35h8v1h-8z"/>
+<path fill="#d99168" d="M49 37h5v1h-5z"/>
+<path fill="#956448" d="M46 40h3v1h6v-1h2v2h-9v-1h-2z"/>
+<!-- Hair, stepped highlights and fringe -->
+<path fill="#1e292b" d="M34 25v-9h2v-5h4V8h5V6h8V5h6v2h5v3h3v5h2v8h-3v4h-3v-6h-3v-4h-4v2h-4v2h-4v2h-4v1h-3v4h-3v-5z"/>
+<path fill="#293a3c" d="M36 17v-5h4v-3h6V7h10v1h5v2h4v4h-4v-2h-5v1h-5v2h-5v3h-4v3h-5v3h-2v-4h3v-3z"/>
+<path fill="#3c5050" d="M39 13h4v-3h6V8h8v1h-6v2h-5v2h-4v3h-3zm7 5h3v-3h5v-2h5v1h-4v2h-4v2h-4v2h-3v-1z"/>
+<path fill="#192528" d="M39 22h3v-3h4v-2h4v-2h4v-2h5v1h-4v3h-4v2h-5v3h-4v3h-3zm23-9h3v4h2v6h-3v-4h-2z"/>
+<!-- Jacket seams -->
+<path fill="#485d60" d="M25 55h2v9h-2zm45-1h2v10h-2zM32 59h6v1h-6zm31-1h6v1h-6z"/>
+<!-- Broadcast corner marks -->
+<path fill="#a3b78a" d="M4 4h7v1H5v5H4zm85 0h7v6h-1V5h-6zM4 54h1v5h6v1H4zm91 0h1v6h-7v-1h6z"/>
+</svg>

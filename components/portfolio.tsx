@@ -95,31 +95,31 @@ export default function Portfolio() {
         <div className="hero-studio">
         <div className="hero-artwork">
           <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><span>GREEN INK</span></div>
-          <svg className="tv-plate" viewBox="0 0 440 300" role="img" aria-label="Vintage television displaying a pixel portrait of Bhrugu">
+          <svg className="tv-plate" viewBox="0 0 440 310" role="img" aria-label="Vintage television displaying a hand drawn pixel portrait of Bhrugu">
             <defs>
-              <linearGradient id="wood" x2="0" y2="1"><stop stopColor="#a66b3f"/><stop offset="1" stopColor="#624128"/></linearGradient>
-              <radialGradient id="glass"><stop stopColor="#749278"/><stop offset="1" stopColor="#273d32"/></radialGradient>
-              <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#101b15" opacity=".25"/></pattern>
+              <linearGradient id="wood" x2="0" y2="1"><stop stopColor="#b78350"/><stop offset="1" stopColor="#654329"/></linearGradient>
+              <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#101b15" opacity=".22"/></pattern>
+              <clipPath id="screen-clip"><rect x="43" y="65" width="303" height="199" rx="22"/></clipPath>
             </defs>
-            <g stroke="#503723" strokeWidth="3" strokeLinejoin="round">
-              <path d="M164 60L135 19M185 60L222 13" fill="none"/><circle cx="135" cy="19" r="4" fill="#886440"/><circle cx="222" cy="13" r="4" fill="#886440"/>
-              <path d="M143 66Q149 51 176 51Q201 51 208 66" fill="#715031"/>
-              <path d="M55 64Q48 64 46 78L46 240Q46 250 58 251H379Q393 251 393 239V79Q393 64 379 64Z" fill="url(#wood)"/>
-              <path d="M57 76H321V238H57Z" fill="#c19a6a"/>
-              <rect x="65" y="82" width="248" height="148" rx="25" fill="#30362c"/>
-              <rect x="73" y="89" width="232" height="134" rx="21" fill="url(#glass)" stroke="#202a22"/>
-              <rect x="328" y="77" width="53" height="160" rx="4" fill="#a57548"/>
-              <circle cx="354" cy="102" r="15" fill="#d0b488"/><path d="M354 91V111" stroke="#624128"/>
-              <circle cx="354" cy="137" r="12" fill="#d0b488"/><path d="M354 129L350 145"/>
-              <rect x="336" y="158" width="36" height="67" rx="3" fill="#4f3929"/>
-              {Array.from({length:10},(_,i)=><path key={i} d={`M340 ${163+i*6}h28`} stroke="#ad8558" strokeWidth="2"/>)}
-              <path d="M73 252l-4 13h34l4-13M330 252l4 13h34l-4-13" fill="#624128"/>
+            <g stroke="#513822" strokeWidth="3" strokeLinejoin="round">
+              <path d="M165 52L132 12M187 52L226 8" fill="none"/><circle cx="132" cy="12" r="4" fill="#886440"/><circle cx="226" cy="8" r="4" fill="#886440"/>
+              <path d="M143 55Q150 43 176 43Q201 43 209 55" fill="#715031"/>
+              <path d="M30 53Q20 53 20 68V274Q20 284 32 284H408Q420 284 420 270V68Q420 53 405 53Z" fill="url(#wood)"/>
+              <rect x="31" y="59" width="327" height="214" rx="25" fill="#c19a6a"/>
+              <rect x="37" y="62" width="315" height="205" rx="24" fill="#30362c"/>
+              <rect x="365" y="61" width="44" height="211" rx="5" fill="#a57548"/>
+              <circle cx="387" cy="91" r="14" fill="#d0b488"/><path d="M387 80V102" stroke="#624128"/>
+              <circle cx="387" cy="127" r="12" fill="#d0b488"/><path d="M387 119L382 135"/>
+              <rect x="372" y="148" width="30" height="108" rx="3" fill="#4f3929"/>
+              {Array.from({length:16},(_,i)=><path key={i} d={`M376 ${154+i*6}h22`} stroke="#ad8558" strokeWidth="2"/>)}
+              <path d="M51 285l-4 11h36l4-11M352 285l4 11h36l-4-11" fill="#624128"/>
             </g>
-            <image href="/projects/bhrugu-pixel.webp" x="130" y="91" width="112" height="130" preserveAspectRatio="xMidYMid slice" style={{imageRendering:"pixelated"}}/>
-            <rect x="74" y="90" width="230" height="132" rx="20" fill="url(#scanlines)" pointerEvents="none"/>
-            <path d="M85 105q30-14 64-10" stroke="#e2efd1" strokeWidth="3" opacity=".2" fill="none"/>
-            <text x="84" y="211" fontFamily="monospace" fontSize="8" fill="#b9d4a7">CH 01</text>
-            <circle cx="299" cy="244" r="2.5" fill="#b6dd80"/>
+            <g clipPath="url(#screen-clip)">
+              <image href="/projects/bhrugu-portrait.svg" x="43" y="65" width="303" height="199" preserveAspectRatio="none" style={{imageRendering:"pixelated"}}/>
+              <rect x="43" y="65" width="303" height="199" fill="url(#scanlines)" pointerEvents="none"/>
+              <path d="M48 82q28-15 79-13" stroke="#e2efd1" strokeWidth="3" opacity=".18" fill="none"/>
+              <text x="53" y="251" fontFamily="monospace" fontSize="9" fill="#d0dfb6">CH 01</text>
+            </g>
           </svg>
           <div className="artwork-bottom"><div><small>STUDIO BROADCAST</small><strong>Channel 01 / Bhrugu</strong></div></div>
         </div>
