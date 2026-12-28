@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 78" shape-rendering="crispEdges">
+<defs>
+ <pattern id="sky" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12v1H0zm0 0h1v12H0z" fill="#78947c" opacity=".3"/></pattern>
+ <pattern id="shirt" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0h7v7H0z" fill="#a7c3b6"/><path d="M0 0h7v2H0z" fill="#c9d7c8"/><path d="M0 6h7v1H0z" fill="#779b90"/></pattern>
+ <pattern id="lens" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 8l8-8h2L2 9H0z" fill="#40565d"/></pattern>
+</defs>
+<!-- Landscape on the broadcast -->
+<path fill="#375d48" d="M0 0h120v78H0z"/>
+<path fill="url(#sky)" d="M0 0h120v78H0z"/>
+<path fill="#527a58" d="M0 44h7v-5h6v-7h6v5h5v-9h6v-5h5v9h5v-4h7v11h9v-5h10v-6h6v-7h5v8h7v5h8v-7h5v-8h5v-4h4v10h5v-5h5v-7h6v-4h5v39H0z"/>
+<path fill="#789160" d="M0 54h9v-4h9v-4h9v-4h10v5h9v-5h11v-3h8v4h10v-5h7v-4h8v5h10v-5h8v-4h12v48H0z"/>
+<path fill="#244737" d="M0 57h9v-8h3v-5h3v5h3v8h6v-7h3v-8h3v8h3v8h9v20H0zm91 0h5v-9h3v-6h3v6h3v7h4V43h3v-8h3v8h3v8h2v27H91z"/>
+<path fill="#a4b27e" d="M6 13h16v2H6zm5-2h7v2h-7zm78 3h19v2H89zm7-3h9v3h-9z"/>
+<!-- shoulders, pale tee -->
+<path fill="#253c37" d="M17 78v-6h4v-4h6v-4h9v-4h9v-5h24v5h8v4h9v4h7v5h5v5z"/>
+<path fill="url(#shirt)" d="M19 78v-5h5v-4h7v-4h8v-3h8v-4h20v4h8v3h9v4h6v4h5v5z"/>
+<path fill="#dce0cc" d="M39 65h5v-4h4v5h4v3h13v-3h4v-5h5v4h-3v5h-5v3H51v-3h-6v-3h-6z"/>
+<path fill="#76998d" d="M25 72h4v6h-4zm9-5h3v11h-3zm42 0h3v11h-3zm9 5h4v6h-4z"/>
+<!-- neck and face shadow -->
+<path fill="#684333" d="M46 43h21v15h3v4h-4v4h-5v2h-9v-2h-5v-4h-3v-5h2z"/>
+<path fill="#ac6e4c" d="M49 46h16v12h2v4h-5v3H52v-3h-4v-5h1z"/>
+<path fill="#cf8e61" d="M54 49h9v9h2v3h-5v3h-7v-4h-2v-5h3z"/>
+<!-- ears -->
+<path fill="#754a34" d="M36 26h5v-2h4v15h-5v-3h-3v-4h-2zm31-1h5v-2h4v3h1v8h-3v4h-6z"/>
+<path fill="#c58258" d="M37 27h3v-1h3v10h-3v-4h-2zm34-1h3v-1h1v7h-2v3h-3z"/>
+<!-- silhouette -->
+<path fill="#553b2e" d="M40 17h29v5h3v16h-2v6h-3v5h-5v4h-9v-2h-5v-3h-4v-5h-3v-6h-2V24z"/>
+<path fill="#b87951" d="M41 18h27v5h3v13h-2v6h-3v5h-5v4h-7v-2h-5v-3h-4v-5h-3v-6h-1z"/>
+<path fill="#dc9a6a" d="M45 19h21v4h3v12h-3v6h-3v5h-4v3h-6v-2h-5v-4h-3v-6h-2v-9h2z"/>
+<path fill="#e9ac7a" d="M48 22h15v3h-6v5h-7v3h-4v-7h2zm14 11h5v5h-3v3h-4v-3h2z"/>
+<path fill="#a16343" d="M43 30h3v7h3v5h4v4h5v3h-5v-2h-5v-4h-4v-6h-2zm15 0h3v6h2v3h-6v-2h-2v-2h3z"/>
+<path fill="#efad79" d="M58 29h2v6h2v2h-5v-2h1z"/>
+<!-- hair block, layered fringe -->
+<path fill="#20282a" d="M38 28V16h2v-5h3V8h4V5h7V3h10v2h5v3h4v4h2v7h-2v9h-3v-8h-3v-4h-5v3h-4v2h-6v2h-5v3h-4v4h-3v-3z"/>
+<path fill="#30383a" d="M40 17v-5h4V9h5V6h7V4h7v2h5v3h4v5h-4v-3h-5v1h-5v3h-6v3h-5v4h-4v2h-3z"/>
+<path fill="#424747" d="M44 12h4V9h6V7h7v1h-6v2h-5v3h-4v3h-4v-2h2zm13 4h4v-3h4v-2h3v2h-3v2h-4v3h-4z"/>
+<path fill="#171f22" d="M42 24h4v-3h5v-2h5v-3h5v-2h5v2h-4v3h-5v2h-5v3h-5v3h-5zm27-10h3v5h2v7h-3v-5h-2z"/>
+<!-- sunglasses with chunky frames -->
+<path fill="#242a29" d="M39 26h3v-2h12v1h3v2h3v-2h3v-2h10v2h2v3h-3v5h-2v3h-8v-2h-2v-5h-3v5h-2v3H45v-2h-3v-6h-3z"/>
+<path fill="#304347" d="M44 27h10v2h2v3h-3v2h-7v-2h-2zm19 0h9v3h-2v3h-6v-2h-1z"/>
+<path fill="url(#lens)" d="M44 27h10v5h-8v-2h-2zm19 0h9v3h-2v2h-6z"/>
+<path fill="#75908a" d="M45 26h5v1h-5zm19 0h5v1h-5z"/>
+<!-- smile and teeth -->
+<path fill="#754331" d="M50 40h4v-1h5v1h5v2h-2v3h-3v2h-6v-2h-2v-3h-1z"/>
+<path fill="#e8c59d" d="M52 41h10v2h-2v1h-6v-1h-2z"/>
+<path fill="#b87b54" d="M55 45h5v1h-5z"/>
+<path fill="#8d5d42" d="M50 47h3v1h7v-1h3v2h-3v2h-7v-2h-3z"/>
+<!-- broadcast details -->
+<path fill="#aabd92" d="M3 3h8v1H4v6H3zm106 0h8v7h-1V4h-7zM3 68h1v6h7v1H3zm113 0h1v7h-8v-1h7z"/>
+</svg>
