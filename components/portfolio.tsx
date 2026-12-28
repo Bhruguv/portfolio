@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
 import { experience, projects, site, stats } from "@/data/content";
 
 const sections = ["About", "Projects", "Experience", "Services", "Gallery", "Contact"];
@@ -75,21 +75,20 @@ export default function Portfolio() {
     const timer = window.setInterval(changeChannel, 5000);
     return () => window.clearInterval(timer);
   }, [playing]);
-  const [dark, setDark] = useState(false);
-  const switchRef = useRef<HTMLButtonElement>(null);
-  const pullStart = useRef<number | null>(null);
-  const dragged = useRef(false);
   useEffect(() => {
-    const savedDark = window.localStorage.getItem("portfolio-mode") === "dark";
-    document.documentElement.dataset.theme = savedDark ? "dark" : "light";
-    setDark(savedDark);
+    let disposed = false;
+    let destroy: (() => void) | undefined;
+    import("@fluritheme/light-switch").then(({ createLightSwitch }) => {
+      if (disposed) return;
+      const lights = createLightSwitch({
+        mode: "class", darkAttribute: "data-theme", start: "remember",
+        side: "right", offset: 20, length: 90, color: "#a89a70",
+        sound: true, flicker: true
+      });
+      destroy = () => lights.destroy();
+    });
+    return () => { disposed = true; destroy?.(); };
   }, []);
-  function toggleMode() {
-    const next = !dark;
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    window.localStorage.setItem("portfolio-mode", next ? "dark" : "light");
-    setDark(next);
-  }
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
@@ -125,16 +124,7 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-      <button className={`theme-switch pull-switch ${dark ? "is-dark" : "is-light"}`} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}
-        ref={switchRef}
-        onPointerDown={e => { pullStart.current = e.clientY; dragged.current = false; e.currentTarget.classList.add("is-pulling"); e.currentTarget.setPointerCapture(e.pointerId); }}
-        onPointerMove={e => { if (pullStart.current !== null) { const distance = Math.max(0, Math.min(38, e.clientY - pullStart.current)); e.currentTarget.style.setProperty("--pull", distance + "px"); if (distance > 8) dragged.current = true; } }}
-        onPointerUp={e => { const distance = pullStart.current === null ? 0 : e.clientY - pullStart.current; if (distance > 12) toggleMode(); e.currentTarget.classList.remove("is-pulling"); e.currentTarget.style.setProperty("--pull", "0px"); pullStart.current = null; }}
-        onPointerCancel={e => { pullStart.current = null; dragged.current = true; e.currentTarget.classList.remove("is-pulling"); e.currentTarget.style.setProperty("--pull", "0px"); }}
-        onClick={e => { if (e.detail === 0 || !dragged.current) toggleMode(); dragged.current = false; }}>
-        <span className="switch-mount" aria-hidden="true">{dark ? <Moon size={15}/> : <Sun size={15}/>}</span>
-        <span className="switch-cord" aria-hidden="true"><i/></span>
-      </button>
+
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
