@@ -95,7 +95,7 @@ export default function Portfolio() {
         <div className="hero-studio">
         <div className="hero-artwork">
           <div className="artwork-top"><span>FIG. 01 / COMPUTER STUDIES</span><span>GREEN INK</span></div>
-          <svg className="tv-plate" viewBox="0 0 440 300" role="img" aria-label="Vintage television with a pixel portrait placeholder">
+          <svg className="tv-plate" viewBox="0 0 440 300" role="img" aria-label="Vintage television displaying a pixel portrait of Bhrugu">
             <defs>
               <linearGradient id="wood" x2="0" y2="1"><stop stopColor="#a66b3f"/><stop offset="1" stopColor="#624128"/></linearGradient>
               <radialGradient id="glass"><stop stopColor="#749278"/><stop offset="1" stopColor="#273d32"/></radialGradient>
@@ -115,15 +115,7 @@ export default function Portfolio() {
               {Array.from({length:10},(_,i)=><path key={i} d={`M340 ${163+i*6}h28`} stroke="#ad8558" strokeWidth="2"/>)}
               <path d="M73 252l-4 13h34l4-13M330 252l4 13h34l-4-13" fill="#624128"/>
             </g>
-            <g shapeRendering="crispEdges" transform="translate(133 96) scale(3)">
-              <path d="M7 39v-5h5v-4h20v4h5v5Z" fill="#22372d"/>
-              <path d="M15 28h14v7H15Z" fill="#bf865a"/>
-              <path d="M11 12h22v14h-3v5h-5v3h-8v-3h-4v-5h-2Z" fill="#d6a477"/>
-              <path d="M10 17V8h3V5h5V3h11v2h4v4h2v10h-3v-6h-4v-3h-8v3h-5v6Z" fill="#263027"/>
-              <path d="M14 18h6v2h-6zm10 0h6v2h-6z" fill="#493c2c"/>
-              <path d="M19 26h8v2h-8z" fill="#86563e"/>
-              <path d="M10 36h5v3h-5zm19-2h4v5h-4z" fill="#69816a"/>
-            </g>
+            <image href="/projects/bhrugu-pixel.webp" x="130" y="91" width="112" height="130" preserveAspectRatio="xMidYMid slice" style={{imageRendering:"pixelated"}}/>
             <rect x="74" y="90" width="230" height="132" rx="20" fill="url(#scanlines)" pointerEvents="none"/>
             <path d="M85 105q30-14 64-10" stroke="#e2efd1" strokeWidth="3" opacity=".2" fill="none"/>
             <text x="84" y="211" fontFamily="monospace" fontSize="8" fill="#b9d4a7">CH 01</text>
