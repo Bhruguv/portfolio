@@ -41,6 +41,26 @@ const profileFiles = [
 ];
 
 export default function Portfolio() {
+  const [channel, setChannel] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const broadcasts = [
+    { name: "Bhrugu", src: "/projects/bhrugu-portrait-v2.svg" },
+    { name: "LUM Island", src: "/projects/lum-clean.webp" },
+    { name: "Debt Burster", src: "/projects/debtburster.png" },
+    { name: "Messi & Ronaldo", src: "/projects/football-cutout.webp" }
+  ];
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPlaying(!reduced.matches);
+    update();
+    reduced.addEventListener("change", update);
+    return () => reduced.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setChannel(c => (c + 1) % 4), 5000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
@@ -115,13 +135,18 @@ export default function Portfolio() {
               <path d="M51 285l-4 11h36l4-11M352 285l4 11h36l-4-11" fill="#624128"/>
             </g>
             <g clipPath="url(#screen-clip)">
-              <image href="/projects/bhrugu-portrait-v2.svg" x="43" y="65" width="303" height="199" preserveAspectRatio="none" style={{imageRendering:"pixelated"}}/>
+              <image href={broadcasts[channel].src} x="43" y="65" width="303" height="199" preserveAspectRatio={channel === 0 ? "none" : "xMidYMid meet"} style={{imageRendering:channel === 0 ? "pixelated" : "auto"}}/>
               <rect x="43" y="65" width="303" height="199" fill="url(#scanlines)" pointerEvents="none"/>
               <path d="M48 82q28-15 79-13" stroke="#e2efd1" strokeWidth="3" opacity=".18" fill="none"/>
-              <text x="53" y="251" fontFamily="monospace" fontSize="9" fill="#d0dfb6">CH 01</text>
+              <text x="53" y="251" fontFamily="monospace" fontSize="9" fill="#d0dfb6">{`CH 0${channel + 1}`}</text>
             </g>
           </svg>
-          <div className="artwork-bottom"><div><small>STUDIO BROADCAST</small><strong>Channel 01 / Bhrugu</strong></div></div>
+          <div className="artwork-bottom"><div><small>STUDIO BROADCAST</small><strong>{`Channel 0${channel + 1} / ${broadcasts[channel].name}`}</strong></div>
+            <div className="broadcast-controls">
+              <button type="button" onClick={() => setChannel(c => (c + 1) % broadcasts.length)} aria-label="Next TV channel">Next →</button>
+              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
+            </div>
+          </div>
         </div>
         </div>
       </section>
