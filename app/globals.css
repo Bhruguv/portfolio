@@ -529,3 +529,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .hero-studio .wall-switch__rocker{left:3px;top:3px;width:20px;height:38px}
  .hero-studio .wall-switch__dot{left:8px;top:5px;width:5px;height:3px}
 }
+
+/* Switch at the upper right of the television */
+.studio-theme .hero-studio .wall-switch{
+  top:38px;transform:none;
+}
+@media(max-width:600px){
+ .studio-theme .hero-studio .wall-switch{top:24px}
+}
