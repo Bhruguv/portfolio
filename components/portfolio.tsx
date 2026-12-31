@@ -75,20 +75,44 @@ export default function Portfolio() {
     const timer = window.setInterval(changeChannel, 5000);
     return () => window.clearInterval(timer);
   }, [playing]);
+  const [dark, setDark] = useState(false);
+  const audioRef = useRef<AudioContext | null>(null);
   useEffect(() => {
-    let disposed = false;
-    let destroy: (() => void) | undefined;
-    import("@fluritheme/light-switch").then(({ createLightSwitch }) => {
-      if (disposed) return;
-      const lights = createLightSwitch({
-        mode: "class", darkAttribute: "data-theme", start: "remember",
-        side: "right", offset: 84, length: 90, color: "#a89a70",
-        sound: true, flicker: true
-      });
-      destroy = () => lights.destroy();
-    });
-    return () => { disposed = true; destroy?.(); };
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("portfolio-mode"); } catch {}
+    const apply = (value: boolean) => {
+      document.documentElement.dataset.theme = value ? "dark" : "light";
+      setDark(value);
+    };
+    apply(saved ? saved === "dark" : media.matches);
+    const onChange = (event: MediaQueryListEvent) => {
+      try { if (localStorage.getItem("portfolio-mode")) return; } catch {}
+      apply(event.matches);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    setDark(next);
+    try { localStorage.setItem("portfolio-mode", next ? "dark" : "light"); } catch {}
+    try {
+      const audio = audioRef.current ?? (audioRef.current = new AudioContext());
+      void audio.resume();
+      const length = Math.floor(audio.sampleRate * .035);
+      const buffer = audio.createBuffer(1, length, audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 8);
+      const source = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      const gain = audio.createGain();
+      source.buffer = buffer; filter.type = "bandpass"; filter.frequency.value = 2300;
+      gain.gain.value = .18;
+      source.connect(filter); filter.connect(gain); gain.connect(audio.destination); source.start();
+    } catch {}
+  }
   const [menu, setMenu] = useState(false);
   const [profileFile, setProfileFile] = useState(0);
   const [service, setService] = useState(0);
@@ -125,6 +149,11 @@ export default function Portfolio() {
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
 
+      <button type="button" className="wall-switch" role="switch" aria-label="Dark mode" aria-checked={dark} onClick={toggleTheme}>
+        <span className="wall-switch__screw wall-switch__screw--top" aria-hidden="true"/>
+        <span className="wall-switch__well" aria-hidden="true"><span className="wall-switch__rocker"><span className="wall-switch__dot"/></span></span>
+        <span className="wall-switch__screw wall-switch__screw--bottom" aria-hidden="true"/>
+      </button>
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">

@@ -462,3 +462,24 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
   --bg:#18251b;--surface:#223326;--ink:#eff2e2;--muted:#b3c4ad;
   --line:#3c523c;--accent:#acd48c;--soft:#30452e;
 }
+
+/* Wall rocker switch */
+.studio-theme nav .wall-switch{
+ position:relative;flex:0 0 42px;width:42px;height:62px;min-height:0;padding:0;border:0;border-radius:4px;
+ background:linear-gradient(155deg,#fbf9f3,#eeebe2 45%,#d9d5ca);
+ box-shadow:inset 1px 1px 2px #fff,inset -1px -2px 3px #5a503c55,1px 3px 5px #0005;
+ transition:filter .25s ease;
+}
+.studio-theme nav .wall-switch:hover{background:linear-gradient(155deg,#fbf9f3,#e4e0d5)}
+.wall-switch__screw{position:absolute;left:19px;width:4px;height:4px;border-radius:50%;background:conic-gradient(#eee,#888,#ddd,#777,#eee);box-shadow:0 0 1px #655e50}
+.wall-switch__screw::after{content:"";position:absolute;left:1px;top:2px;width:3px;height:1px;background:#555;transform:rotate(25deg)}
+.wall-switch__screw--top{top:4px}.wall-switch__screw--bottom{bottom:4px}
+.wall-switch__well{position:absolute;left:10px;top:13px;width:22px;height:36px;border-radius:3px;background:#57534a;perspective:140px;box-shadow:inset 0 2px 3px #0009,0 0 0 1px #d4cfc1}
+.wall-switch__rocker{position:absolute;left:2px;top:2px;width:18px;height:32px;border-radius:2px;background:linear-gradient(#c9c5ba,#e4e1d8 46%,#fbfaf6 52%,#f1eee6);box-shadow:0 2px 0 #bdb9ad,0 3px 2px #0008;transform:rotateX(16deg);transition:transform .18s ease,background .18s ease}
+.wall-switch__dot{position:absolute;left:7px;top:4px;width:4px;height:2px;border-radius:1px;background:#d43b2e;box-shadow:0 0 3px #f54}
+.wall-switch[aria-checked=true]{filter:brightness(.78)}
+.wall-switch[aria-checked=true] .wall-switch__rocker{transform:rotateX(-16deg);background:linear-gradient(#fff,#efece4 46%,#d2cec3 52%,#bfbbaf);box-shadow:0 -2px 0 #f7f5ef,0 2px 2px #0006}
+.wall-switch[aria-checked=true] .wall-switch__dot{background:#7d3b35;box-shadow:none}
+.wall-switch:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){.studio-theme nav .wall-switch{flex-basis:34px;width:34px;height:50px}.wall-switch__screw{left:15px}.wall-switch__well{left:8px;top:11px;width:18px;height:28px}.wall-switch__rocker{width:14px;height:24px}.wall-switch__dot{left:5px}}
+@media(prefers-reduced-motion:reduce){.wall-switch,.wall-switch__rocker{transition:none}}
