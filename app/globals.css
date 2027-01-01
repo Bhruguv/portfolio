@@ -554,3 +554,21 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
  .studio-theme nav .wall-switch .wall-switch__dot{left:8px;top:5px;width:5px;height:3px}
 }
 @media(min-width:1600px){.studio-theme nav .wall-switch{right:calc((100vw - 1440px)/2)}}
+
+/* Keep the full rocker plate height below the navigation */
+.studio-theme nav .wall-switch{
+ width:76px;height:114px;min-height:114px;
+}
+.studio-theme nav .wall-switch .wall-switch__screw{left:35px;width:6px;height:6px}
+.studio-theme nav .wall-switch .wall-switch__screw--top{top:7px}
+.studio-theme nav .wall-switch .wall-switch__screw--bottom{bottom:7px}
+.studio-theme nav .wall-switch .wall-switch__well{left:18px;top:23px;width:40px;height:68px;border-radius:5px}
+.studio-theme nav .wall-switch .wall-switch__rocker{left:4px;top:4px;width:32px;height:60px;border-radius:3px}
+.studio-theme nav .wall-switch .wall-switch__dot{left:13px;top:8px;width:6px;height:4px}
+@media(max-width:760px){
+ .studio-theme nav .wall-switch{width:60px;height:90px;min-height:90px}
+ .studio-theme nav .wall-switch .wall-switch__screw{left:27px;width:5px;height:5px}
+ .studio-theme nav .wall-switch .wall-switch__well{left:14px;top:18px;width:32px;height:54px}
+ .studio-theme nav .wall-switch .wall-switch__rocker{left:3px;top:3px;width:26px;height:48px}
+ .studio-theme nav .wall-switch .wall-switch__dot{left:10px;top:6px;width:5px;height:3px}
+}
