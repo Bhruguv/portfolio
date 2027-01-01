@@ -148,7 +148,11 @@ export default function Portfolio() {
       <div id="nav-links" className={`links ${menu ? "open" : ""}`}>
         {sections.map(s => <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>)}
       </div>
-
+      <button type="button" className="wall-switch" role="switch" aria-label="Dark mode" aria-checked={dark} onClick={toggleTheme}>
+        <span className="wall-switch__screw wall-switch__screw--top" aria-hidden="true"/>
+        <span className="wall-switch__well" aria-hidden="true"><span className="wall-switch__rocker"><span className="wall-switch__dot"/></span></span>
+        <span className="wall-switch__screw wall-switch__screw--bottom" aria-hidden="true"/>
+      </button>
     </nav>
     <div id="main-content">
       <section id="home" className="hero section">
@@ -208,11 +212,6 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
-        <button type="button" className="wall-switch" role="switch" aria-label="Dark mode" aria-checked={dark} onClick={toggleTheme}>
-          <span className="wall-switch__screw wall-switch__screw--top" aria-hidden="true"/>
-          <span className="wall-switch__well" aria-hidden="true"><span className="wall-switch__rocker"><span className="wall-switch__dot"/></span></span>
-          <span className="wall-switch__screw wall-switch__screw--bottom" aria-hidden="true"/>
-        </button>
         </div>
       </section>
       <section id="about" className="section"><p className="kicker">01 / PROFILE</p><h2>About <em>me.</em></h2>
